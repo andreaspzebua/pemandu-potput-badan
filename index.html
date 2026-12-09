@@ -389,6 +389,12 @@ table.data tfoot td{border-top:2px solid var(--tinta);background:var(--kertas)}
 .cara-langkah figcaption{font-size:.88rem;color:var(--tinta-2);margin-top:8px}
 @media(max-width:760px){.cara-langkah>li{grid-template-columns:1fr}}
 @media print{body{background:#fff}.pita,.tab,.navbawah,.tahap,.unduh,.cara-link{display:none}.panel{box-shadow:none;border:0;padding:0}}
+.apung{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));z-index:40;display:flex;gap:8px;align-items:center;background:#fff;border:2px solid var(--tinta);border-radius:999px;padding:6px 8px 6px 16px;box-shadow:4px 4px 0 var(--tinta);max-width:calc(100vw - 24px)}
+.apung-t{font-weight:700;font-size:.92rem;white-space:nowrap}
+.apung .btn{border-radius:999px;white-space:nowrap}
+#p-pemandu:has(.apung){padding-bottom:84px}
+@media(max-width:420px){.apung-t{display:none}.apung{padding-left:8px}}
+@media print{.apung{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* v1.5 narasi, kanal bayar */
@@ -437,11 +443,12 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 <div class="pita"><div class="wrap">Alat bantu edukasi pribadi, <b>bukan aplikasi resmi DJP</b>. Hasilnya panduan, bukan keputusan.</div></div>
 <header class="wrap kepala">
   <h1>Pemandu Pemotongan PPh atas Biaya WP Badan <span>by taxyapper</span></h1>
-  <p class="sub">Untuk staf keuangan perusahaan swasta: biaya apa, dibayar ke siapa, lalu pemandu menunjukkan PPh yang dipotong, tarif, DPP, kode objek pajak, bukti potong, dan langkah Coretax bergambar.</p>
+  <p class="sub">Untuk staf keuangan perusahaan swasta dan bendahara sekolah swasta: biaya apa, dibayar ke siapa, lalu pemandu menunjukkan PPh yang dipotong, tarif, DPP, kode objek pajak, bukti potong, dan langkah Coretax bergambar.</p>
   <aside class="urgensi" aria-label="Mengapa pemandu ini penting">
     <b>Mengapa perlu dicek?</b>
     <p>Pengeluaran biaya sering berarti ada uang yang mengalir dari perusahaan ke pihak lain. Kewajiban memotong PPh muncul ketika pengeluaran itu berupa pemberian penghasilan kepada pihak tersebut.</p>
     <p>Gunakan pemandu ini untuk memeriksa biaya yang dikeluarkan dan PPh apa yang wajib dipotong oleh perusahaan (Wajib Pajak berbentuk badan).</p>
+    <p><strong>Baru:</strong> pemandu ini juga memuat pajak atas belanja <strong>dana revitalisasi sekolah swasta</strong> (yayasan): upah tukang, honor tenaga ahli dan panitia, material, sewa alat, serta konsultan perencana dan pengawas. Lihat pos khusus RV·1 sampai RV·4 di bagian bawah tahap Jenis biaya.</p>
   </aside>
 </header>
 <main class="wrap">
@@ -514,7 +521,6 @@ body{padding-bottom:env(safe-area-inset-bottom)}
   </section>
 </main>
 <footer class="wrap kaki">
-  <p>Alat bantu untuk menentukan PPh yang dipotong atau dipungut WP Badan swasta atas biaya yang dikeluarkannya, berdasarkan materi edukasi PPh 21 dan PPh 4(2)/23 KPP Pratama Bandung Bojonagara serta salindia DJP “Sosialisasi Perpajakan Dana Revitalisasi Pembangunan Sekolah” (November 2026) dan riset peraturan per November 2026 (PMK 168/2023, PMK 141/2015, PP 9/2022, PP 34/2017, PP 55/2022 s.t.d.d. PP 20/2026, PMK 81/2024, PER-11/PJ/2025). Sebagian isian di gambar panduan (masa pajak, bruto/DPP, tarif, PPh, kode objek) disesuaikan dengan jawaban Anda; angka lain di gambar adalah contoh dari materi edukasi.</p>
   <p>Disusun oleh <b>Andreas Zebua</b>, Asisten Penyuluh Terampil KPP Pratama Bandung Bojonagara, sebagai <b>alat bantu edukasi pribadi</b>. Ini bukan aplikasi resmi Direktorat Jenderal Pajak.</p>
   <p>Masukan atau perbaikan: email <a href="mailto:taxyapper@gmail.com">taxyapper@gmail.com</a> atau Instagram <a href="https://instagram.com/tax.in.talk" target="_blank" rel="noopener"><b>@tax.in.talk</b></a>. Butuh penjelasan resmi? Hubungi <b>Kring Pajak 1500200</b> atau KPP terdaftar.</p>
 </footer>
@@ -1340,6 +1346,7 @@ function renderPemandu(fokus){
   }else
   h+='<div class="navbawah">'+(tahap>0?'<button class="btn sekunder" data-tahap="'+(tahap-1)+'">← Kembali</button>':'')+
      '<button class="btn kanan" id="lanjut" data-tahap="'+(tahap+1)+'"'+(ok?'':' disabled')+'>'+['Lanjut ke penerima →','Lanjut ke nilai →','Lihat hasil →'][tahap]+'</button></div>';
+  if(s.biaya||posPilih||tahap>0) h+='<div class="apung" role="region" aria-label="Navigasi cepat"><span class="apung-t">Salah pilih?</span>'+(tahap>0?'<button class="btn sekunder mini" data-tahap="'+(tahap-1)+'">← Kembali</button>':'')+'<button class="btn mini" data-ulang>↺ Ulang dari awal</button></div>';
   elP.innerHTML=h;
   if(fokus){ const el=$('#q-'+fokus)||$('.putus',elP); if(el) el.scrollIntoView({block:'nearest',behavior:'smooth'}); }
 }
