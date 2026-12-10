@@ -460,7 +460,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
     <summary>Mengapa perlu dicek?</summary>
     <p>Pengeluaran biaya sering berarti ada uang yang mengalir dari perusahaan ke pihak lain. Kewajiban memotong PPh muncul ketika pengeluaran itu berupa pemberian penghasilan kepada pihak tersebut.</p>
     <p>Gunakan pemandu ini untuk memeriksa biaya yang dikeluarkan dan PPh apa yang wajib dipotong oleh perusahaan (Wajib Pajak berbentuk badan).</p>
-    <p><strong>Baru:</strong> pemandu ini juga memuat pajak atas belanja <strong>dana revitalisasi sekolah swasta</strong> (yayasan): upah tukang, honor tenaga ahli dan panitia, material, sewa alat, serta konsultan perencana dan pengawas. Lihat pos khusus RV·1 sampai RV·4 di bagian bawah tahap Jenis biaya.</p>
+    <p><strong>Baru:</strong> pemandu ini juga memuat pajak atas belanja <strong>dana revitalisasi sekolah swasta</strong> (yayasan): upah tukang, honor tenaga ahli dan panitia, material, dan sewa alat. Lihat pos khusus RV·1 sampai RV·3 di bagian bawah tahap Jenis biaya.</p>
   </details>
 </header>
 <main class="wrap">
@@ -481,7 +481,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
     <ol class="cara-langkah">
       <li id="cara-1"><div class="cara-teks"><h3><span class="no">1</span>Pilih jenis biaya</h3>
         <p>Mulai dari <b>pos biaya di laporan keuangan</b> (Lampiran 1A SPT Tahunan PPh Badan), misalnya Beban Jasa Teknik, Beban Sewa, atau Gaji. Klik kartu posnya, lalu pilih <b>jenis biaya</b> dari daftar yang muncul.</p>
-        <ul><li>Tidak tahu posnya? Buka kotak <b>Cari langsung</b> di paling atas, lalu ketik kata kunci atau kode (misalnya “katering”, “sewa mobil”, “konsultan”).</li><li>Pos nonkas seperti penyusutan hanya diberi penjelasan karena tidak ada PPh yang dipotong.</li><li><b>Bendahara sekolah swasta?</b> Di bagian paling bawah ada pos khusus <b>Dana Revitalisasi Sekolah Swasta</b> (RV·1 sampai RV·4): upah tukang, honor tenaga ahli dan panitia, material, jasa dan sewa, serta konsultan perencana dan pengawas.</li></ul></div>
+        <ul><li>Tidak tahu posnya? Buka kotak <b>Cari langsung</b> di paling atas, lalu ketik kata kunci atau kode (misalnya “katering”, “sewa mobil”, “konsultan”).</li><li>Pos nonkas seperti penyusutan hanya diberi penjelasan karena tidak ada PPh yang dipotong.</li><li><b>Bendahara sekolah swasta?</b> Di bagian paling bawah ada pos khusus <b>Dana Revitalisasi Sekolah Swasta</b> (RV·1 sampai RV·3): upah tukang, honor tenaga ahli dan panitia, material, serta jasa dan sewa.</li></ul></div>
         <figure><button class="cara-gbr" data-zoomcara aria-label="Perbesar gambar"><img src="img/cara-1.webp" alt="Tangkapan layar tahap 1: kartu pos biaya laporan keuangan dan kotak cari biaya" width="1200" height="936" loading="lazy"></button><figcaption>Tahap 1: kartu pos biaya dan kotak cari.</figcaption></figure></li>
       <li id="cara-2"><div class="cara-teks"><h3><span class="no">2</span>Tentukan penerima penghasilan</h3>
         <p>Pilih siapa yang menerima pembayaran: <b>pegawai</b>, <b>orang pribadi</b> bukan pegawai, <b>badan</b> (PT, CV, koperasi), atau <b>luar negeri</b>. Jawab pertanyaan lanjutan yang muncul, misalnya apakah penerima punya <b>SKET PP 55</b> atau SKB, punya SBU konstruksi, atau Formulir DGT.</p>
@@ -630,7 +630,6 @@ const POS = [
  {id:'rv-peg',kode:'RV·1',bag:'revit',n:'Belanja Pegawai: upah dan honor',contoh:'Upah tukang, honor tenaga ahli, honor panitia'},
  {id:'rv-brg',kode:'RV·2',bag:'revit',n:'Belanja Barang dan Material',contoh:'Semen, besi, bata, kayu, cat, mebel, peralatan'},
  {id:'rv-jasa',kode:'RV·3',bag:'revit',n:'Belanja Jasa dan Sewa',contoh:'Sewa alat berat/genset, angkut material, konsumsi, instalasi'},
- {id:'rv-kons',kode:'RV·4',bag:'revit',n:'Konsultan Perencana dan Pengawas',contoh:'Tim teknis revitalisasi: badan usaha konsultan atau tenaga ahli perorangan'},
  {id:'dividen',kode:'2192',bag:'neraca',n:'Dividen (pembagian laba)',contoh:'Utang dividen, laba ditahan',fiskal:'Dividen adalah pembagian laba, bukan biaya (Pasal 9 ayat (1) huruf a UU PPh).'}
 ];
 const POS_BIAYA = {
@@ -639,7 +638,7 @@ const POS_BIAYA = {
  narasumber:['5317','5322'],pelatihan:['5317','5312'],sertifikasi:['5317'],penerjemah:['5317'],survei:['5317','5007'],dokter:['5312','5317'],
  kebersihan:['5317'],keamanan:['5317'],outsourcing:['5317','5007'],instalasi:['5317','5007','aset','rv-jasa'],hama:['5317'],septic:['5317'],kolam:['5317'],parkir:['5317'],maklon:['5007','5317'],
  utilitas:['5322','5007'],parkirharian:['5313'],
- sewakantor:['5315'],sewaruang:['5315','5320'],pakethotel:['5322','5321'],renovasi:['aset','5322'],perencana:['aset','5317','rv-kons'],epc:['aset'],
+ sewakantor:['5315'],sewaruang:['5315','5320'],pakethotel:['5322','5321'],renovasi:['aset','5322'],perencana:['aset','5317'],epc:['aset'],
  katering:['5322','5312','5321','rv-jasa'],restoran:['5321'],eo:['5320','5321','5317'],dekorasi:['5320','5317'],peserta:['5322','5320'],panitia:['5322','5320'],hadiahlomba:['5320','5399'],undian:['5320','5499'],
  iklan:['5320'],promosi:['5320'],cetak:['5320','5322'],influencer:['5320'],komisi:['5320','5317'],agenasuransi:['5320'],mlm:['5320'],penjaja:['5320'],pengawasproyek:['5317','aset'],
  ekspedisi:['5003','5313','rv-jasa'],forwarding:['5003','5313'],logistik:['5003','5317'],bongkar:['5003','5317','rv-jasa'],dokumen:['5317','5003'],servis:['5313','5322'],
@@ -649,7 +648,7 @@ const POS_BIAYA = {
  barang:['5001','5322','aset'],bbm:['5001','5313'],marketplace:['5001','5322'],tanah:['aset'],hasilbumi:['5001'],
  sumbangan:['5409'],jasalain:['5317','5399','5499'],
  lnjasa:['5317'],lnsaas:['5322','5317'],lniklan:['5320'],lnroyalti:['5319'],lnbunga:['5316'],lndividen:['dividen'],lnsewa:['5315'],lnwna:['5311'],lnimpor:['5001'],
- rvtukang:['rv-peg'],rvahli:['rv-peg','rv-kons'],rvpanitia:['rv-peg'],rvpanitiapeg:['rv-peg'],rvmaterial:['rv-brg'],rvsiplah:['rv-brg'],rvmeterai:['rv-brg','rv-jasa']
+ rvtukang:['rv-peg'],rvahli:['rv-peg'],rvpanitia:['rv-peg'],rvpanitiapeg:['rv-peg'],rvmaterial:['rv-brg'],rvsiplah:['rv-brg'],rvmeterai:['rv-brg','rv-jasa']
 };
 const posB = id => POS.find(x=>x.id===id);
 const kodePos = P => P.kode||P.id;
@@ -767,7 +766,7 @@ const KATALOG = [
 
  /* v1.9 Dana revitalisasi sekolah swasta (salindia DJP "Pajak Dana Revitalisasi Pembangunan Sekolah", November 2026) */
  J('rvtukang','Upah tukang/pekerja revitalisasi (harian atau mingguan)','rv','revitalisasi sekolah yayasan tukang kuli pekerja upah harian mingguan swakelola renovasi',{t:'ptt',u:'peg',c:'Salindia: upah ≤ Rp450.000 sehari dipotong 0%, di atas itu 0,5% dari upah sehari. Bukti potong tetap dibuat untuk setiap pembayaran, termasuk yang 0%. Contoh: Rp200.000 × 5 hari → PPh 21 Rp0. Bila tukang dibayar sebulan sekaligus, pilih “Upah pegawai tidak tetap yang dibayar bulanan” (contoh salindia swakelola: 23 hari × Rp200.000 = Rp4.600.000 × TER 0% = Rp0).'}),
- J('rvahli','Honor tenaga ahli perorangan (perencana, pengawas, konsultan teknis)','rv','revitalisasi sekolah tenaga ahli perencana pengawas konsultan teknis arsitek honor honorarium',{t:'jasa',k23:null,k21:'07',pb:1,dpp:'penuh',u:'op',c:'Salindia: 5% × (50% × honor). Contoh honor Rp10.000.000 → PPh 21 Rp250.000, diterima Rp9.750.000. Konsultan berbentuk badan usaha, atau tenaga ahli perorangan yang dikontrak sebagai penyedia jasa konsultansi konstruksi ber-SKK: pilih “Perencanaan atau pengawasan konstruksi” (PPh Final 4(2) 3,5% dengan SBU/SKK, 6% tanpa).'}),
+ J('rvahli','Honor tenaga ahli perorangan (perencana, pengawas, konsultan teknis)','rv','revitalisasi sekolah tenaga ahli perencana pengawas konsultan teknis arsitek honor honorarium',{t:'jasa',k23:null,k21:'07',pb:1,dpp:'penuh',u:'op',c:'5% × (50% × honor). Contoh honor Rp10.000.000 → PPh 21 Rp250.000, diterima Rp9.750.000. Perencanaan dan pengawasan teknis revitalisasi dibayar sebagai honor tenaga ahli perorangan, bukan kontrak jasa konstruksi, karena dana revitalisasi wajib swakelola.'}),
  J('rvpanitia','Honor panitia revitalisasi bukan pegawai sekolah','rv','revitalisasi sekolah panitia kepanitiaan honor bukan pegawai',{t:'peserta',kp:'15',u:'op',c:'Salindia: imbalan panitia bukan pegawai × tarif Pasal 17. Contoh Rp1.000.000 × 5% = Rp50.000.'}),
  J('rvpanitiapeg','Honor panitia revitalisasi untuk guru/pegawai sekolah sendiri','rv','revitalisasi sekolah panitia kepanitiaan honor guru pegawai',{t:'gabunggaji',u:'peg'}),
  J('rvmaterial','Material bangunan dan barang revitalisasi (semen, besi, bata, cat, mebel, laptop)','rv','revitalisasi sekolah material bangunan semen besi bata kayu cat mebel meja kursi laptop barang toko bangunan swakelola',{t:'barang',sub:'revit'}),
@@ -1264,7 +1263,7 @@ function htmlDdBiaya(){
     return h;
   }
   if(P.bag==='revit') h+=htmlRevit(false);
-  if(P.id==='rv-kons') h+=RV_SWAKELOLA;
+  if(P.bag==='revit') h+=RV_SWAKELOLA;
   if(L.length===1) return h+'<div class="pilihan" style="max-width:760px"><button data-biaya="'+L[0].id+'" aria-pressed="'+(s.biaya===L[0].id)+'"><b>'+esc(L[0].n)+'</b><span>'+esc(ringkasItem(L[0]))+'</span></button></div>';
   const ok=b&&L.includes(b);
   h+='<details class="dd" id="dd-biaya"'+(ddBuka||!ok?' open':'')+'><summary><span>'+(ok?esc(b.n):'Pilih jenis biaya')+'</span><span class="dd-pil">'+(ok?'Dipilih · ketuk untuk mengganti':L.length+' jenis biaya di pos ini')+'</span></summary><div class="dd-isi">'+
@@ -1286,18 +1285,18 @@ function htmlKategori(){
   return h;
 }
 /* v1.9 Ringkasan materi dana revitalisasi sekolah swasta */
-const RV_SWAKELOLA='<div class="catat awas" style="max-width:760px;margin:0 0 10px"><b>Pekerjaan fisik tidak boleh diborongkan.</b> Revitalisasi wajib swakelola: P2SP (Panitia Pembangunan Satuan Pendidikan) memilih dan membayar sendiri tukang dan pekerjanya, serta membeli material sendiri. Pekerjaan tidak boleh dikontrakkan ke kontraktor, pemborong, atau pihak ketiga. Pos ini hanya untuk <b>konsultan perencana dan pengawas</b> (tim teknis). Karena itu tarif PPh 4(2) pekerjaan konstruksi oleh kontraktor (1,75%–4%) tidak dipakai untuk dana revitalisasi.</div>';
+const RV_SWAKELOLA='<div class="catat awas" style="max-width:760px;margin:8px 0 10px"><b>Wajib swakelola, tanpa jasa konstruksi.</b> P2SP (Panitia Pembangunan Satuan Pendidikan) memilih dan membayar sendiri tukang dan pekerjanya, membeli material sendiri, dan memakai tenaga ahli perorangan untuk perencanaan dan pengawasan teknis. Pekerjaan tidak boleh dikontrakkan ke kontraktor, pemborong, konsultan konstruksi, atau pihak ketiga lain. Karena itu tarif PPh Final Pasal 4 ayat (2) jasa konstruksi (pekerjaan maupun konsultansi perencanaan/pengawasan) tidak dipakai untuk dana revitalisasi.</div>';
 function htmlRevit(ringkas){
   const T=[['Belanja pegawai','PPh 21: upah tukang (TER harian 0% s.d. Rp450 ribu sehari, 0,5% di atasnya), honor tenaga ahli (5% × 50% bruto), honor panitia bukan pegawai (Pasal 17), honor panitia pegawai (gabung gaji, TER)','Sama'],
    ['Belanja barang','Tidak memungut PPh 22 (swasta bukan pemungut)','Memungut PPh 22 1,5% di atas Rp2 juta'],
    ['Belanja jasa dan sewa','PPh 23 2% (tanpa batas minimum); sewa tanah/bangunan PPh 4(2) 10%','Sama'],
-   ['Konsultan perencana/pengawas','Badan usaha atau perorangan ber-SKK: PPh 4(2) konsultansi konstruksi 3,5% (SBU/SKK) atau 6% (tanpa). Tenaga ahli perorangan lain: PPh 21 (5% × 50% honor)','Sama'],
+   ['Perencana/pengawas teknis','Tenaga ahli perorangan: PPh 21 (5% × 50% honor). Tidak memakai kontrak jasa konstruksi, jadi tidak ada PPh 4(2) jasa konstruksi','Sama'],
    ['Rekanan ber-SKET','PPh Final 4(2) 0,5% atas jasa/sewa yang menjadi objek pemotongan','0,5% atas barang dan jasa'],
    ['PPN','Dipungut penjual PKP berapa pun nilainya, Faktur Pajak kode 04','Dipungut bendahara di atas Rp2 juta, kode 02']];
   return '<details class="materi rv-materi"><summary>Lihat materi: pajak dana revitalisasi sekolah swasta vs negeri</summary><div class="materi-isi">'+
    '<table class="materi-tbl"><tr><th>Belanja</th><th>Sekolah swasta (yayasan)</th><th>Pembanding: sekolah negeri</th></tr>'+T.map(x=>'<tr><td><b>'+x[0]+'</b></td><td>'+x[1]+'</td><td>'+x[2]+'</td></tr>').join('')+'</table>'+
    '<ul style="margin:8px 0 0;padding-left:1.1em">'+
-   '<li><b>Wajib swakelola:</b> pekerjaan fisik dilaksanakan P2SP bersama masyarakat sekitar; tidak boleh dikontrakkan ke kontraktor/pemborong/pihak ketiga. Yang dibayar: tukang/pekerja, penjual material dan sewa alat, serta konsultan perencana dan pengawas.</li>'+
+   '<li><b>Wajib swakelola:</b> pekerjaan fisik dilaksanakan P2SP bersama masyarakat sekitar; tidak boleh dikontrakkan ke kontraktor/pemborong/pihak ketiga. Yang dibayar: tukang/pekerja, tenaga ahli perorangan (perencana/pengawas teknis), penjual material, dan penyedia sewa alat. Tidak ada kontrak jasa konstruksi, baik pekerjaan maupun konsultansi.</li>'+
    '<li><b>Saat dana diterima</b> dari Kemendikdasmen tidak ada pajak terutang. Pajak baru muncul saat dana dibelanjakan.</li>'+
    '<li><b>Identitas:</b> sekolah swasta memakai NPWP yayasan; sekolah sebagai tempat kegiatan usaha (NITKU). Yayasan wajib ber-NPWP sejak didirikan, walau belum berkegiatan usaha.</li>'+
    '<li><b>Swakelola tipe III</b> (yayasan/ormas) dan <b>tipe IV</b> (kelompok masyarakat, mis. karang taruna): pelaksana memakai NPWP-nya sendiri; PPN dipungut penjual (kode 04), upah tukang PPh 21.</li>'+
