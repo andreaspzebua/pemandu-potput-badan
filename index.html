@@ -458,6 +458,44 @@ body{padding-bottom:env(safe-area-inset-bottom)}
   .tab li:nth-child(-n+2){grid-column:span 3}
   .tab li:nth-child(n+3){grid-column:span 2}
 }
+/* v1.12 Video tutorial */
+.vid-kartu{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0;margin:6px 0 22px;background:var(--tinta);color:#fff;border:2px solid var(--tinta);border-radius:var(--r);box-shadow:6px 6px 0 var(--koral);overflow:hidden}
+.vid-thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;cursor:pointer;background:radial-gradient(120% 90% at 20% 10%,#1A7A74 0%,#0E5E5A 45%,#083E3B 100%);overflow:hidden}
+.vid-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.vid-thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,40,38,0) 45%,rgba(8,40,38,.55) 100%)}
+.vid-thumb:hover img{transform:scale(1.04)}
+.vid-play{position:absolute;left:50%;top:50%;z-index:2;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--koral);border:3px solid #fff;display:grid;place-content:center;box-shadow:0 0 0 0 rgba(255,138,101,.7);animation:vidDenyut 2.2s infinite;transition:transform .2s}
+.vid-play svg{margin-left:6px}
+.vid-thumb:hover .vid-play,.vid-thumb:focus-visible .vid-play{transform:scale(1.1)}
+.vid-thumb:focus-visible{outline:4px solid var(--stabilo);outline-offset:-4px}
+.vid-durasi{position:absolute;right:12px;bottom:12px;z-index:2;background:rgba(0,0,0,.78);color:#fff;font-weight:700;font-size:.85rem;padding:3px 9px;border-radius:6px}
+@keyframes vidDenyut{0%{box-shadow:0 0 0 0 rgba(255,138,101,.7)}70%{box-shadow:0 0 0 22px rgba(255,138,101,0)}100%{box-shadow:0 0 0 0 rgba(255,138,101,0)}}
+.vid-teks{padding:20px 22px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.vid-label{align-self:flex-start;background:var(--koral);color:#3A1A10;font-weight:800;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:99px}
+.vid-teks h3{font-family:var(--display);font-size:1.45rem;line-height:1.2;margin:0;color:#fff}
+.vid-teks p{margin:0;color:#D8EEEC;line-height:1.55}
+.vid-aksi{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.vid-tombol{display:inline-flex;align-items:center;gap:8px;background:var(--kertas);color:var(--tinta);border:2px solid #fff;border-radius:99px;padding:8px 16px;font:inherit;font-weight:800;cursor:pointer}
+.vid-tombol:hover{background:var(--stabilo)}
+.vid-yt{color:#fff;font-size:.9rem;text-decoration:underline;text-decoration-color:var(--koral);text-underline-offset:3px}
+@media(max-width:760px){.vid-kartu{grid-template-columns:1fr}.vid-teks{padding:16px}.vid-teks h3{font-size:1.2rem}.vid-play{width:68px;height:68px;margin:-34px 0 0 -34px}}
+.tautan-vid{display:inline-flex;align-items:center;gap:6px;background:var(--koral);color:#3A1A10;border:2px solid var(--tinta);border-radius:99px;padding:3px 12px 3px 8px;font:inherit;font-size:.88rem;font-weight:800;cursor:pointer;box-shadow:2px 2px 0 var(--tinta);margin-left:4px}
+.tautan-vid:hover{background:var(--stabilo)}
+.tautan-vid .bul{display:inline-grid;place-content:center;width:20px;height:20px;border-radius:50%;background:#fff}
+.vmodal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(6,30,28,.86);backdrop-filter:blur(3px)}
+.vmodal[hidden]{display:none}
+.vmodal-kotak{width:min(1000px,100%);background:var(--tinta);border:2px solid #fff;border-radius:14px;box-shadow:8px 8px 0 var(--koral);overflow:hidden;animation:vidMuncul .25s ease}
+@keyframes vidMuncul{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.vmodal-bar{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 16px;color:#fff}
+.vmodal-bar b{font-family:var(--display);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vmodal-bar a{color:#fff;font-size:.88rem;text-decoration:underline;text-decoration-color:var(--koral);text-underline-offset:3px;white-space:nowrap}
+.vmodal-tutup{background:var(--koral);color:#3A1A10;border:2px solid #fff;border-radius:99px;width:38px;height:38px;font-size:1.1rem;font-weight:900;cursor:pointer;flex:none}
+.vmodal-tutup:hover{background:var(--stabilo)}
+.vmodal-layar{position:relative;aspect-ratio:16/9;background:#000}
+.vmodal-layar iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:560px){.vmodal{padding:8px}.vmodal-bar a{display:none}}
+@media print{.vid-kartu,.vmodal,.tautan-vid{display:none!important}}
+@media (prefers-reduced-motion:reduce){.vid-play,.vmodal-kotak{animation:none}}
 </style>
 </head>
 <body>
@@ -482,6 +520,18 @@ body{padding-bottom:env(safe-area-inset-bottom)}
   </ul>
   <section class="panel" id="p-cara" role="tabpanel" aria-labelledby="t-cara" hidden>
     <h2>Cara menggunakan</h2>
+    <section class="vid-kartu" aria-labelledby="judul-vid">
+      <button class="vid-thumb" type="button" data-video aria-label="Putar video tutorial lengkap">
+        <img src="https://img.youtube.com/vi/YWtvtNTxZwU/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy" onerror="if(!this.dataset.c){this.dataset.c=1;this.src='https://img.youtube.com/vi/YWtvtNTxZwU/hqdefault.jpg'}else{this.remove()}">
+        <span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M6 4l15 8-15 8z" fill="#fff"/></svg></span>
+      </button>
+      <div class="vid-teks">
+        <span class="vid-label">Video tutorial</span>
+        <h3 id="judul-vid">Tonton tutorial lengkapnya</h3>
+        <p>Lebih suka melihat langsung? Ikuti pemakaian pemandu ini dari memilih biaya sampai panduan Coretax dan unduhan, lalu praktikkan di tab Pemandu.</p>
+        <div class="vid-aksi"><button class="vid-tombol" type="button" data-video>▶ Putar video</button><a class="vid-yt" href="https://youtu.be/YWtvtNTxZwU" target="_blank" rel="noopener">Buka di YouTube</a></div>
+      </div>
+    </section>
     <p class="cara-intro">Pemandu ini menuntun Anda dari <b>satu biaya</b> sampai <b>bukti potong dan SPT Masa di Coretax</b>. Jawab tiga pertanyaan (biaya apa, dibayar ke siapa, berapa nilainya), lalu pemandu menyusun lembar kendali, panduan Coretax bergambar yang isiannya sudah disesuaikan, dan file yang bisa diunduh. Butuh 1 sampai 3 menit per biaya.</p>
     <nav class="cara-daftar" aria-label="Isi cara menggunakan"><ol>
       <li><a href="#cara-1">Pilih jenis biaya</a></li><li><a href="#cara-2">Tentukan penerima</a></li><li><a href="#cara-3">Isi nilai dan masa pajak</a></li>
@@ -554,6 +604,12 @@ body{padding-bottom:env(safe-area-inset-bottom)}
   <p>Disusun oleh <b>Andreas Zebua</b>, Asisten Penyuluh Terampil KPP Pratama Bandung Bojonagara, sebagai <b>alat bantu edukasi pribadi</b>. Ini bukan aplikasi resmi Direktorat Jenderal Pajak.</p>
   <p>Masukan atau perbaikan: email <a href="mailto:taxyapper@gmail.com">taxyapper@gmail.com</a> atau Instagram <a href="https://instagram.com/tax.in.talk" target="_blank" rel="noopener"><b>@tax.in.talk</b></a>. Butuh penjelasan resmi? Hubungi <b>Kring Pajak 1500200</b> atau KPP terdaftar.</p>
 </footer>
+<div class="vmodal" id="vmodal" hidden role="dialog" aria-modal="true" aria-labelledby="vmodal-judul">
+  <div class="vmodal-kotak">
+    <div class="vmodal-bar"><b id="vmodal-judul">Tutorial Pemandu PPh Badan</b><a href="https://youtu.be/YWtvtNTxZwU" target="_blank" rel="noopener">Video tidak muncul? Buka di YouTube</a><button class="vmodal-tutup" type="button" id="vmodal-tutup" aria-label="Tutup video">✕</button></div>
+    <div class="vmodal-layar" id="vmodal-layar"></div>
+  </div>
+</div>
 <div class="layar" id="layar" hidden>
   <div class="bar"><span>Geser untuk melihat detail</span><button class="btn sekunder mini" id="layar-tutup">Tutup ✕</button></div>
   <div class="gulir"><img id="layar-img" alt=""></div>
@@ -1355,7 +1411,7 @@ const CONTOH=[
  ['Beli ATK',{penerima:'badan',dokbdn:'none',biaya:'barang'}]
 ];
 
-const htmlCara = () => '<p class="cara-link"><span aria-hidden="true">ⓘ</span> Baru pertama kali? <button class="tautan" data-tabke="cara">Baca cara menggunakan pemandu ini</button></p>';
+const htmlCara = () => '<p class="cara-link"><span aria-hidden="true">ⓘ</span> Baru pertama kali? <button class="tautan" data-tabke="cara">Baca cara menggunakan pemandu ini</button> atau <button class="tautan-vid" type="button" data-video><span class="bul" aria-hidden="true"><svg viewBox="0 0 24 24" width="11" height="11"><path d="M6 4l15 8-15 8z" fill="#FF8A65"/></svg></span>Tonton video tutorial</button></p>';
 function renderPemandu(fokus){
   if(tahap===3){ renderHasil(); return; }
   const ids=DAFTAR[tahap](s); let h=htmlCara()+htmlBarK()+htmlTahap(), ok=true;
@@ -2229,6 +2285,18 @@ document.addEventListener('click',e=>{ const b=e.target.closest('[data-tabke]');
 window.addEventListener('hashchange',()=>{ const h=location.hash.slice(1); if(TAB.includes(h)) bukaTab(h,false); });
 renderPemandu(); renderPeta(); renderKeranjang();
 { const h=location.hash.slice(1); if(TAB.includes(h)) bukaTab(h,false); }
+/* ---------- Video tutorial (v1.12): iframe baru dimuat saat diklik ---------- */
+(function(){
+  const m=document.getElementById('vmodal'), ly=document.getElementById('vmodal-layar'); let asal=null;
+  const buka=()=>{ asal=document.activeElement;
+    ly.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/YWtvtNTxZwU?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="Video tutorial Pemandu Pemotongan PPh atas Biaya WP Badan" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    m.hidden=false; document.body.style.overflow='hidden'; document.getElementById('vmodal-tutup').focus(); };
+  const tutup=()=>{ if(m.hidden) return; m.hidden=true; ly.innerHTML=''; document.body.style.overflow=''; if(asal&&asal.focus) asal.focus(); };
+  document.addEventListener('click',e=>{ if(e.target.closest('[data-video]')){ e.preventDefault(); buka(); } });
+  document.getElementById('vmodal-tutup').addEventListener('click',tutup);
+  m.addEventListener('click',e=>{ if(e.target===m) tutup(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') tutup(); });
+})();
 window.__uji={resolve,daftarA,daftarB,daftarC,setS:o=>{s=o;},getS:()=>s,getK:()=>keranjang,CONTOH,hasil:o=>{s=Object.assign({},o);posPilih=null;editIdx=null;tahap=3;renderPemandu();},buatDok,nilaiGbr,gambarT,TOPENG};
 }
 if(typeof module!=='undefined') module.exports={resolve,daftarA,daftarB,daftarC,terjawab,KATALOG,PANDU,pasal17,tarifTER,itemB};
