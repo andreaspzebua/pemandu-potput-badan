@@ -17,9 +17,9 @@
 <meta name="author" content="Andreas Zebua (taxyapper · @tax.in.talk)">
 <meta name="copyright" content="© 2026 Andreas Zebua (taxyapper). Materi berlisensi CC BY-NC-ND 4.0; kode dan desain hak cipta dilindungi.">
 <meta name="robots" content="index, follow, noai, noimageai">
-<meta name="version" content="1.14">
+<meta name="version" content="1.15">
 <link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.id">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pemandu Pemotongan PPh atas Biaya WP Badan","url":"https://potputbadan.taxyapper.my.id/","applicationCategory":"EducationalApplication","inLanguage":"id","softwareVersion":"1.14","author":{"@type":"Person","name":"Andreas Zebua","alternateName":"taxyapper","sameAs":["https://taxyapper.my.id","https://instagram.com/tax.in.talk"]},"copyrightHolder":{"@type":"Person","name":"Andreas Zebua"},"copyrightYear":2026,"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pemandu Pemotongan PPh atas Biaya WP Badan","url":"https://potputbadan.taxyapper.my.id/","applicationCategory":"EducationalApplication","inLanguage":"id","softwareVersion":"1.15","author":{"@type":"Person","name":"Andreas Zebua","alternateName":"taxyapper","sameAs":["https://taxyapper.my.id","https://instagram.com/tax.in.talk"]},"copyrightHolder":{"@type":"Person","name":"Andreas Zebua"},"copyrightYear":2026,"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/"}</script>
 <link rel="canonical" href="https://potputbadan.taxyapper.my.id/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
@@ -262,6 +262,7 @@ ol.alur p{margin:.25em 0 .5em;max-width:68ch}
 .bag-pandu h5{font:700 1rem var(--display);margin:16px 0 6px;display:flex;align-items:center;gap:8px}
 .bag-pandu h5 .nob{background:var(--stabilo);border-radius:6px;padding:1px 8px;font:700 .82rem var(--kode)}
 .bag-pandu>h5:first-child{margin-top:10px}
+.bag-2{margin-top:14px;border-top:1.5px dashed var(--garis,#E0D7C6);padding-top:4px}.bag-2>p.kecil{margin:0 0 8px}
 .lipat-isi[hidden]{display:none}
 .jalur{font-size:.88rem;background:var(--kertas);border-radius:8px;padding:3px 9px;display:inline-block;font-family:var(--kode)}
 .tenggat{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:10px}
@@ -617,7 +618,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
     <p><b class="hc">© 2026 Andreas Zebua (taxyapper · @tax.in.talk).</b> Hak cipta dilindungi undang-undang (UU No. 28 Tahun 2014 tentang Hak Cipta).</p>
     <p>Materi panduan, teks penjelasan, dan gambar langkah berlisensi <a class="lis" href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.id" target="_blank" rel="license noopener"><span class="cc">CC BY-NC-ND 4.0</span> Atribusi-NonKomersial-TanpaTurunan</a>. Anda boleh membagikan tautan atau salinan apa adanya untuk keperluan belajar, dengan menyebut <b>taxyapper (@tax.in.talk)</b> dan alamat situs ini. Tidak boleh dijual, dipakai untuk kepentingan komersial, diubah, atau diterbitkan ulang sebagai karya sendiri.</p>
     <p>Kode program, tampilan, dan logika pemandu: hak cipta dilindungi, tidak berlisensi terbuka. Penyalinan situs, penggunaan untuk melatih atau mengisi model AI, dan pengambilan data otomatis tanpa izin tertulis tidak diperkenankan. Gambar tangkapan layar aplikasi Coretax tetap milik Direktorat Jenderal Pajak; tanda dan susunan langkahnya karya taxyapper. Izin lain: <a href="mailto:taxyapper@gmail.com">taxyapper@gmail.com</a>.</p>
-    <p class="ver">Versi 1.14, 15 Desember 2026</p>
+    <p class="ver">Versi 1.15, 15 Desember 2026</p>
   </div>
 </footer>
 <div class="vmodal" id="vmodal" hidden role="dialog" aria-modal="true" aria-labelledby="vmodal-judul">
@@ -1558,7 +1559,7 @@ function renderHasil(){
     const isi='<div class="bag-pandu"><h5><span class="nob">Bagian 1</span>Pembuatan '+r.menu+'</h5>'+htmlPandu(idB,ctx)+
       (r.menu==='BPMP'?'<div class="kecil" style="margin-top:8px">Banyak pegawai? '+tombol('bpmpxml','Lihat cara impor XML')+'</div>':'')+
       (idT?'<h5><span class="nob">Bagian 2</span>Penerbitan bukti potong</h5><p>Bukti potong di tab Belum Terbit belum sah. Tanda tangani, lalu unduh dan serahkan ke penerima; tanpa bukti potong, penerima tidak punya kredit pajak.</p>'+htmlPandu(idT,ctx):'')+'</div>';
-    L.push('<h4>Buat dan terbitkan '+r.menu+'</h4><p><span class="jalur">'+PANDU[idB].jalur+'</span> Pilih kode '+k(r.kode)+(ada(r.jumlah)?' dengan PPh '+rp(r.jumlah):'')+'. Bukti potong dibuat di masa pajak yang sama dengan pembayaran.</p>'+
+    L.push('<h4>Buat dan terbitkan '+r.menu+'</h4><p><span class="jalur">'+PANDU[idB].jalur+'</span> '+(objekAsli(r)?'Di kolom Nama Objek Pajak, cari <b>'+esc(objekAsli(r))+'</b> (kode '+k(r.kode)+')':'Pilih kode '+k(r.kode))+(ada(r.jumlah)?' dengan PPh '+rp(r.jumlah):'')+'. Bukti potong dibuat di masa pajak yang sama dengan pembayaran.</p>'+
       '<button class="btn sekunder mini" data-lipat aria-expanded="false">Lihat panduan bergambar</button><div class="lipat-isi" hidden>'+isi+'</div>');
     L.push(htmlNotif(r.spt));
     const idS=r.spt==='21'?'spt21':'sptuni';
@@ -1600,9 +1601,12 @@ function htmlNotif(spt){
     :'Sebelum lanjut ke langkah berikutnya, pastikan <b>semua bukti potong PPh Unifikasi masa ini sudah diterbitkan</b>: PPh Pasal 4 ayat (2), 15, 22, dan 23 (BPPU), PPh 26 badan luar negeri (BPNR), serta bukti setor sendiri, termasuk dari transaksi lain di luar lembar ini.';
   return '<li class="notif" role="note"><b class="notif-j">Cek dulu sebelum lapor SPT</b>'+t+' SPT Masa hanya menarik bukti potong yang sudah <b>Telah Terbit</b>; bukti potong yang terbit setelah SPT dilaporkan harus dilaporkan lewat SPT pembetulan.</li>';
 }
+/* v1.15: nama objek pajak sesuai pilihan di Coretax (yang dicari di kolom Nama Objek Pajak) */
+const objekAsli = r => r&&r.objek&&!/^Pilih/.test(r.objek) ? r.objek : '';
+function pilihObjek(r){ const o=objekAsli(r); return o?'Nama Objek Pajak <b>'+esc(o)+'</b> (kode '+k(r.kode)+').':'Pilih kode '+k(r.kode)+(r.objek?' ('+esc(r.objek)+')':'')+'.'; }
 function ctxPandu(r,st=s){
   const x={masaT:masaTeks(st.masa||masaDefault()),ptkp:st.ptkp,pph:ada(r.jumlah)?rp(r.jumlah):''};
-  x.isian=(r.kode?'Pilih '+k(r.kode)+'. ':'')+(ada(r.dpp)?'Bruto/DPP <b>'+rp(r.dpp)+'</b>':'')+(ada(r.jumlah)?' → PPh <b>'+rp(r.jumlah)+'</b>.':'');
+  x.isian=(r.kode?pilihObjek(r)+' ':'')+(ada(r.dpp)?'Bruto/DPP <b>'+rp(r.dpp)+'</b>':'')+(ada(r.jumlah)?' → PPh <b>'+rp(r.jumlah)+'</b>.':'');
   x.id=st.penerima==='op'?'Penerima orang pribadi: isi NIK.':st.penerima==='badan'?'Penerima badan: isi NPWP 16 digit.':'';
   x.harian=r.hitung==='ptt'; x.fas=r.fasilitas;
   x.varian=r.kode==='28-423-01'?'sket':r.kode==='28-423-03'?'sket0':r.k==='pph23'?'23':'lain';
@@ -1644,7 +1648,7 @@ const BP21_FORM = (tarifLabel) => [
   tks(330,403,157,18,nilai('bruto'),{a:'r',f:16}), tks(330,437,157,18,nilai('dppPct'),{a:'r',f:16}),
   tks(300,470,187,18,nilai('tarifPct'),{a:'r',f:16}), tks(330,503,157,18,nilai('pph'),{a:'r',f:16,b:1,c:TINTA_G})
 ].concat(tarifLabel?[{r:[92,469,205,20],isi:v=>v.tarifL||'Tarif',f:16,b:1,c:TINTA_G}]:[]).concat([
-  {r:[88,538,731,116],k:'Hitungan transaksi ini',isi:v=>v.hitungT||(v.jamak?'Hitungan tiap bukti potong ada di daftar isian.':'')}]);
+  {r:[88,538,731,116],k:v=>v.jamak?'Isian tiap bukti potong':'Hitungan transaksi ini',isi:v=>v.hitungT||(v.jamak?'Hitungan tiap bukti potong ada di daftar isian.':'')}]);
 /* v1.8: identitas, nama, NITKU, nomor bukti, tanggal, dan angka contoh di tangkapan layar ditimpa teks umum
    (placeholder miring abu-biru), atau data transaksi ini. Bilah hitam/blur diganti label yang menjelaskan isinya. */
 const PH_G='#56688F', GELAP_G='#2D2D30';
@@ -1760,11 +1764,11 @@ const TOPENG = {
          cap(686,445,510,22,'yang memberikan jasa (NPWP/NIK + 000000 untuk pusat).')]},
  b78:{m:[fld(374,201,400,12,nilai('fas')), fld(374,223,740,12,nilai('objek')), fld(374,244,200,12,nilai('jenis')), fld(374,265,200,12,nilai('kode')), fld(374,286,200,12,nilai('sifat')),
          kanan(1060,306,120,12,'dpp'), kanan(1120,327,60,12,'tarifF'), kanan(1060,348,120,12,'pph'), fld(374,369,200,12,nilai('kap','(terisi otomatis)')),
-         {r:[88,408,1104,120],bg:'#FEF6DC',k:'Isian untuk transaksi ini',isi:v=>v.isiT||(v.jamak?'Isian tiap bukti potong ada di daftar setelah panduan.':'')}]},
+         {r:v=>v.jamak?[88,408,1104,236]:[88,408,1104,120],bg:'#FEF6DC',k:v=>v.jamak?'Isian tiap bukti potong':'Isian untuk transaksi ini',isi:v=>v.isiT||(v.jamak?'Isian tiap bukti potong ada di daftar setelah panduan.':'')}]},
  b79:{m:[ph(396,239,55,12,'(tanggal)',{f:8}), ph(394,259,330,13,'NITKU pemotong: pusat atau cabang yang membayar',{f:8.5}), cap(1038,409,150,22,'tanggal dokumen.')]},
  b80:{m:[{r:[88,162,1104,68],k:'',isi:'Informasi Umum dan Dokumen Referensi diisi seperti biasa; perbedaannya hanya pada bagian Pajak Penghasilan:'},
          fld(376,275,600,12,nilai('fas')), fld(376,337,100,12,nilai('kode')), kanan(1060,379,112,12,'dpp'), kanan(1112,400,60,12,'tarifF'), kanan(1060,421,112,12,'pph'), fld(376,442,100,12,nilai('kap','(terisi otomatis)')),
-         {r:[88,472,1104,95],bg:'#FEF6DC',k:'Isian untuk transaksi ini',isi:v=>v.isiT||(v.jamak?'Isian tiap bukti potong ada di daftar setelah panduan.':'')}]},
+         {r:v=>v.jamak?[88,472,1104,178]:[88,472,1104,95],bg:'#FEF6DC',k:v=>v.jamak?'Isian tiap bukti potong':'Isian untuk transaksi ini',isi:v=>v.isiT||(v.jamak?'Isian tiap bukti potong ada di daftar setelah panduan.':'')}]},
  b81:{m:[266,461].map(y=>fld(202,y,50,11,nilai('masa'),{f:6.5})).concat([287,303,481,495].map(y=>fld(193,y,60,10,nilai('masa'),{f:6.5,bg:'#FFFFFF'})))},
  b82:{m:[fld(427,300,60,12,nilai('masa'),{f:8.5}), fld(417,327,60,11,nilai('masa'),{f:8,bg:'#FFFFFF'}), fld(417,347,60,11,nilai('masa'),{f:8,bg:'#FFFFFF'}), ph(558,327,60,11,'(nomor terbit)',{f:7.5}), ph(558,347,60,11,'(nomor terbit)',{f:7.5})]},
  b84:{m:[tks(925,466,54,22,'.',{f:16,c:GELAP_G})]},
@@ -1839,15 +1843,15 @@ function gambarT(n,v){
 }
 const F_G='Inter, "Atkinson Hyperlegible Next", Arial, sans-serif';
 function catT(g,m,v,ox,oy){
-  let [x,y,w,h]=m.r; x-=ox; y-=oy;
-  const t=typeof m.isi==='function'?m.isi(v):m.isi;
+  let [x,y,w,h]=typeof m.r==='function'?m.r(v):m.r; x-=ox; y-=oy;
+  const t=typeof m.isi==='function'?m.isi(v):m.isi, kj=typeof m.k==='function'?m.k(v):m.k;
   const contoh=(px,py)=>{ const p=g.getImageData(Math.max(0,Math.round(px)),Math.max(0,Math.round(py)),1,1).data; return 'rgb('+p[0]+','+p[1]+','+p[2]+')'; };
   if(m.k!=null){ // kotak berjudul, menggantikan kotak penjelasan contoh
     const isiK=m.bg||contoh(x+10,y+10), luar=contoh(x-3>0?x-3:x+w+3,y+h/2);
     g.fillStyle=luar; g.fillRect(x,y,w,h);
     g.fillStyle=isiK; g.beginPath(); if(g.roundRect) g.roundRect(x,y,w,h,8); else g.rect(x,y,w,h); g.fill();
     let yy=y+14;
-    if(m.k){ g.fillStyle=TINTA_G; g.font='700 18px '+F_G; g.textBaseline='top'; g.fillText(m.k,x+20,yy,w-40); yy+=28; }
+    if(kj){ g.fillStyle=TINTA_G; g.font='700 18px '+F_G; g.textBaseline='top'; g.fillText(kj,x+20,yy,w-40); yy+=28; }
     tulisBungkus(g,String(t||''),x+20,yy,w-40,y+h-6,15,ABU_G);
     return;
   }
@@ -1869,15 +1873,24 @@ function catT(g,m,v,ox,oy){
 function tulisBungkus(g,t,x,y,w,yMaks,f,c,b,it){
   for(;;){ // kecilkan huruf sampai muat
     g.font=(it?'italic ':'')+(b?'700 ':'400 ')+f+'px '+F_G; const lh=Math.round(f*1.3), L=[]; let baris='';
-    for(const kata of t.split(/\s+/)){ const coba=baris?baris+' '+kata:kata; if(g.measureText(coba).width>w&&baris){ L.push(baris); baris=kata; } else baris=coba; }
-    if(baris) L.push(baris);
+    for(const par of t.split('\n')){ baris=''; /* v1.15: baris baru = paragraf baru */
+      for(const kata of par.split(/[ \t]+/)){ const coba=baris?baris+' '+kata:kata; if(g.measureText(coba).width>w&&baris){ L.push(baris); baris=kata; } else baris=coba; }
+      if(baris) L.push(baris); }
     if(y+L.length*lh<=yMaks+2||f<=9){ g.fillStyle=c; g.textBaseline='top'; L.forEach((l,i)=>g.fillText(l,x,y+i*lh,w)); return; }
     f-=1;
   }
 }
 /* v1.8: konteks gambar untuk beberapa bukti potong sekaligus; label identitas dipakai bila jenis penerimanya sama */
 function vJamak(M,x0){ const v={masa:x0.masaT,jamak:1}, P=[...new Set(M.map(d=>d.st.penerima))];
-  if(P.length===1){ const w=nilaiGbr(null,{penerima:P[0]}); for(const k of ['idL','idCap','nitkuL']) if(w[k]) v[k]=w[k]; } return v; }
+  if(P.length===1){ const w=nilaiGbr(null,{penerima:P[0]}); for(const k of ['idL','idCap','nitkuL']) if(w[k]) v[k]=w[k]; }
+  /* v1.15: kode sama untuk semua bukti potong → isi kolomnya; daftar Nama Objek Pajak tiap bukti potong di kotak isian */
+  if(new Set(M.map(d=>d.r.kode)).size===1){ const w=nilaiGbr(M[0].r,M[0].st); for(const k of ['objek','kode','kodeT','fas','jenis','sifat','kap']) if(w[k]) v[k]=w[k]; }
+  const bt=M.map(d=>{ const no=d.no||(keranjang.indexOf(d.it)+1), r=d.r;
+    return no+'. '+d.b.n+': '+(r.fasilitas?r.fasilitas+'; ':'')+(objekAsli(r)?objekAsli(r)+' ('+r.kode+')':'kode '+r.kode)+(ada(r.dpp)?'; DPP '+rp(r.dpp):'')+(ada(r.jumlah)?'; PPh '+rp(r.jumlah):''); });
+  const m=M[0].r.menu;
+  v.isiT='Ulangi untuk tiap '+m+'. Pilih Nama Objek Pajak berikut:\n'+bt.join('\n');
+  v.hitungT=v.isiT;
+  return v; }
 /* kunci gambar untuk file unduhan: gambar bertopeng disimpan per isian */
 const REG_G={};
 function kunciG(n,ctx){
@@ -2016,7 +2029,7 @@ function htmlGrupK(g,gi){
   const st=tenggatHari(g.masa,15), lp=tenggatHari(g.masa,20);
   let h='<article class="k-grup" style="--w:'+(uni?'var(--c23)':'var(--c21)')+'"><header><h4>SPT Masa '+(uni?'PPh Unifikasi':'PPh 21/26')+', Masa '+masaTeks(g.masa)+'</h4><span>'+L.length+' bukti potong, total PPh '+rp(tot)+'</span></header><div class="isi">';
   h+='<div class="tabel-wrap" style="max-height:none;margin-top:0"><table class="data"><thead><tr><th>No</th><th>Bukti potong</th><th>Kode objek</th><th>Biaya, penerima</th><th>DPP/bruto</th><th>PPh</th></tr></thead><tbody>'+
-    L.map(d=>'<tr><td><b>'+(keranjang.indexOf(d.it)+1)+'</b></td><td>'+d.r.menu+'</td><td><span class="kode">'+esc(d.r.kode)+'</span></td><td>'+esc(d.b.n)+'<small>'+esc(labelPenerima(d.st))+'</small></td><td class="angka-k">'+(ada(d.r.dpp)?rp(d.r.dpp):'—')+'</td><td class="angka-k">'+(ada(d.r.jumlah)?rp(d.r.jumlah):'—')+'</td></tr>').join('')+
+    L.map(d=>'<tr><td><b>'+(keranjang.indexOf(d.it)+1)+'</b></td><td>'+d.r.menu+'</td><td><span class="kode">'+esc(d.r.kode)+'</span>'+(objekAsli(d.r)?'<small>'+esc(objekAsli(d.r))+'</small>':'')+'</td><td>'+esc(d.b.n)+'<small>'+esc(labelPenerima(d.st))+'</small></td><td class="angka-k">'+(ada(d.r.dpp)?rp(d.r.dpp):'—')+'</td><td class="angka-k">'+(ada(d.r.jumlah)?rp(d.r.jumlah):'—')+'</td></tr>').join('')+
     '</tbody></table></div>';
   h+='<div class="tenggat"><div><b>Bukti potong</b>Dibuat di masa '+masaTeks(g.masa)+'.</div><div><b>Setor paling lambat</b><span class="tgl">'+st.teks+'</span>Tanggal 15 bulan berikutnya'+(st.geser?', bergeser karena akhir pekan':'')+'.</div><div><b>Lapor paling lambat</b><span class="tgl">'+lp.teks+'</span>Tanggal 20 bulan berikutnya'+(lp.geser?', bergeser karena akhir pekan':'')+'.</div></div>';
   const A=[];
@@ -2026,20 +2039,22 @@ function htmlGrupK(g,gi){
     const x0=ctxPandu(M[0].r,M[0].st); const cx={masaT:x0.masaT,varian:x0.varian,harian:x0.harian,fas:x0.fas,isian:'',id:'',v:M.length===1?x0.v:vJamak(M,x0)};
     const ci=CTX_K.push(cx)-1, dom='kp-'+gi+'-'+m;
     const u=g0.u, nL=g0.l(cx).length;
-    let isi='<div class="bag-pandu"><h5><span class="nob">Bagian 1</span>Pembuatan satu '+m+' (langkah utuh)</h5><div id="'+dom+'" data-ctxpandu="'+ci+'">'+htmlPandu(idB,cx)+'</div>';
-    if(idT){ const ct=CTX_K.push(cx)-1; isi+='<h5><span class="nob">Bagian 2</span>Penerbitan, sekaligus untuk semua '+m+'</h5><div data-ctxpandu="'+ct+'">'+htmlPandu(idT,cx)+'</div>'; }
-    isi+='</div>';
+    const isi='<div class="bag-pandu"><h5><span class="nob">Bagian 1</span>Pembuatan satu '+m+' (langkah utuh)</h5><div id="'+dom+'" data-ctxpandu="'+ci+'">'+htmlPandu(idB,cx)+'</div></div>';
+    let bag2='';
+    if(idT){ const ct=CTX_K.push(cx)-1, nT=PANDU[idT].l(cx).length;
+      bag2='<div class="bag-pandu bag-2"><h5><span class="nob">Bagian 2</span>Penerbitan, sekaligus untuk semua '+m+'</h5><p class="kecil">Kerjakan setelah semua '+m+' di atas dibuat dan berstatus Disimpan.</p>'+
+        '<button class="btn sekunder mini" data-lipat aria-expanded="false">Lihat panduan penerbitan ('+nT+' langkah)</button><div class="lipat-isi" hidden><div data-ctxpandu="'+ct+'">'+htmlPandu(idT,cx)+'</div></div></div>'; }
     const varianCampur=m==='BPPU'&&new Set(M.map(d=>ctxPandu(d.r,d.st).varian)).size>1;
     let ul='<div class="ulang"><p><b>'+(M.length>1?'Ulangi langkah '+u.dari+'–'+u.sampai+' untuk setiap '+m+' ('+M.length+' kali).':'Kerjakan langkah '+u.dari+'–'+u.sampai+' untuk '+m+' ini.')+'</b> Satu kali Create = satu bukti potong. Isian yang berbeda untuk tiap bukti potong ada di langkah bertanda di bawah; ketuk nomor langkah untuk membuka gambarnya.</p>';
     if(varianCampur) ul+='<p class="kecil">Gambar langkah 3 memakai contoh '+(cx.varian==='23'?'PPh 23':'bukti potong pertama')+'; untuk objek lain (PPh 4(2), PPh 15, UMKM ber-SKET) pilih fasilitas dan Nama Objek Pajak sesuai isian langkah 3 di bawah.</p>';
     ul+=M.map(d=>{ const x=ctxPandu(d.r,d.st), I=u.isi(d.r,d.st,x);
-      return '<div class="ulang-it"><div class="ulang-k"><span class="no-b">'+(keranjang.indexOf(d.it)+1)+'</span><b>'+esc(d.b.n)+'</b><small>'+esc(labelPenerima(d.st))+', kode '+esc(d.r.kode)+(ada(d.r.jumlah)?', PPh '+rp(d.r.jumlah):'')+'</small></div><ul>'+
+      return '<div class="ulang-it"><div class="ulang-k"><span class="no-b">'+(keranjang.indexOf(d.it)+1)+'</span><b>'+esc(d.b.n)+'</b><small>'+esc(labelPenerima(d.st))+', kode '+esc(d.r.kode)+(objekAsli(d.r)?' ('+esc(objekAsli(d.r))+')':'')+(ada(d.r.jumlah)?', PPh '+rp(d.r.jumlah):'')+'</small></div><ul>'+
         Object.keys(I).map(n=>'<li><button class="lk" data-lompat="'+dom+':'+(n-1)+'">Langkah '+n+'</button> '+I[n]+'</li>').join('')+'</ul></div>'; }).join('');
-    ul+='<p class="kecil" style="margin-top:6px">'+(idT?'Setelah semua '+m+' berstatus Disimpan: buka tab Belum Terbit, centang semuanya, lalu <b>Terbitkan</b> sekaligus (Bagian 2).':u.terbit?'Penerbitan: '+u.terbit+' di panduan; centang semua '+m+' lalu Terbitkan sekaligus.':'Setelah Submit, centang semua '+m+' di Belum Terbit lalu Terbitkan.')+'</p>';
+    ul+='<p class="kecil" style="margin-top:6px">'+(idT?'Setelah semua '+m+' berstatus Disimpan, lanjut ke <b>Bagian 2</b> di bawah: buka tab Belum Terbit, centang semuanya, lalu <b>Terbitkan</b> sekaligus.':u.terbit?'Penerbitan: '+u.terbit+' di panduan; centang semua '+m+' lalu Terbitkan sekaligus.':'Setelah Submit, centang semua '+m+' di Belum Terbit lalu Terbitkan.')+'</p>';
     if(m==='BPMP'&&M.length>1) ul+='<p class="kecil">Banyak pegawai? BPMP juga bisa dibuat sekaligus lewat impor XML. <button class="btn sekunder mini" data-buka="bpmpxml" aria-expanded="false">Lihat cara impor XML</button><span class="wadah-pandu"></span></p>';
     ul+='</div>';
     A.push('<h4>Buat dan terbitkan '+m+', '+M.length+' bukti potong</h4><p><span class="jalur">'+g0.jalur+'</span></p>'+
-      '<button class="btn sekunder mini" data-lipat aria-expanded="false">Lihat panduan bergambar ('+nL+' langkah untuk satu '+m+')</button><div class="lipat-isi" hidden>'+isi+'</div>'+ul);
+      '<button class="btn sekunder mini" data-lipat aria-expanded="false">Lihat panduan bergambar ('+nL+' langkah untuk satu '+m+')</button><div class="lipat-isi" hidden>'+isi+'</div>'+ul+bag2);
   }
   const idS=uni?'sptuni':'spt21';
   const menus=[...new Set(L.map(d=>d.r.menu))];
@@ -2130,6 +2145,11 @@ function tenggatDok(masa){
     '<p class="kecil">Bila tenggat jatuh pada libur nasional atau cuti bersama, bergeser ke hari kerja berikutnya (PMK 81/2024).</p>';
 }
 /* L = daftar {r,st,b,no}; satu SPT Masa dan satu masa */
+function daftarIsi(M,g,mode){
+  return M.map(d=>{ const x=ctxPandu(d.r,d.st), I=g.u.isi(d.r,d.st,x);
+    return '<div class="it"><b>'+(d.no?d.no+'. ':'')+esc(d.b.n)+'</b><small>'+esc(labelPenerima(d.st))+', kode '+esc(d.r.kode)+(objekAsli(d.r)?' ('+esc(objekAsli(d.r))+')':'')+(ada(d.r.jumlah)?', PPh '+rp(d.r.jumlah):'')+'</small><ul>'+
+      Object.keys(I).filter(n=>I[n]).map(n=>'<li>'+(mode==='lengkap'?'Langkah '+n+': ':'')+I[n]+'</li>').join('')+'</ul></div>'; }).join('');
+}
 function kerjaDok(L,spt,masa,mode,pakai,login,judulH){
   const o=[], uni=spt==='uni';
   if(login) o.push(mode==='lengkap'?'<b>Login dan impersonate ke akun badan.</b>'+panduDok('masuk',{},pakai)
@@ -2143,15 +2163,12 @@ function kerjaDok(L,spt,masa,mode,pakai,login,judulH){
       const cx=M.length===1?x0:{masaT:x0.masaT,varian:x0.varian,harian:x0.harian,fas:x0.fas,isian:'',id:'',v:vJamak(M,x0)};
       if(M.length>1) t+='<p>Langkah utuh untuk satu '+m+' di bawah; ulangi langkah '+g.u.dari+'–'+g.u.sampai+' untuk setiap bukti potong dengan isian di daftar setelahnya.</p>';
       t+=panduDok(idB,cx,pakai);
-      if(idT) t+=panduDok(idT,cx,pakai);
+      if(M.length>1) t+='<p><b>Ulangi langkah '+g.u.dari+'–'+g.u.sampai+' untuk setiap '+m+' ('+M.length+' kali)</b> dengan isian berikut:</p>'+daftarIsi(M,g,mode);
+      if(idT) t+='<p><b>Penerbitan, sekaligus untuk semua '+m+'</b> (setelah semua berstatus Disimpan):</p>'+panduDok(idT,cx,pakai);
     }else{
       t+='<p>Klik <b>Create</b>, isi data di bawah, lalu <b>Submit</b>. Di tab Belum Terbit, centang '+(M.length>1?'semua bukti potong':'bukti potong')+', klik <b>Terbitkan</b>, dan tanda tangani. Unduh PDF bukti potong dan serahkan ke penerima.</p>';
     }
-    if(mode==='ringkas'||M.length>1){
-      t+=M.map(d=>{ const x=ctxPandu(d.r,d.st), I=g.u.isi(d.r,d.st,x);
-        return '<div class="it"><b>'+(d.no?d.no+'. ':'')+esc(d.b.n)+'</b><small>'+esc(labelPenerima(d.st))+', kode '+esc(d.r.kode)+(ada(d.r.jumlah)?', PPh '+rp(d.r.jumlah):'')+'</small><ul>'+
-          Object.keys(I).filter(n=>I[n]).map(n=>'<li>'+(mode==='lengkap'?'Langkah '+n+': ':'')+I[n]+'</li>').join('')+'</ul></div>'; }).join('');
-    }
+    if(mode==='ringkas') t+=daftarIsi(M,g,mode);
     o.push(t);
   }
   o.push(notifDok(spt));
@@ -2189,7 +2206,7 @@ function dokKeranjang(mode,pakai){
   K.forEach((kk,gi)=>{ const g=G[kk], uni=g.spt==='uni', t=g.L.reduce((a,d)=>a+(ada(d.r.jumlah)?d.r.jumlah:0),0);
     h+='<section class="grup" style="--w:'+(uni?'#A61E63':'#B85300')+'"><h2>SPT Masa '+(uni?'PPh Unifikasi':'PPh 21/26')+', Masa '+masaTeks(g.masa)+'</h2><p class="kecil">'+g.L.length+' bukti potong, total PPh '+rp(t)+'</p>'+
       '<table><thead><tr><th>No</th><th>Bukti potong</th><th>Kode objek</th><th>Biaya, penerima</th><th class="r">DPP/bruto</th><th class="r">PPh</th></tr></thead><tbody>'+
-      g.L.map(d=>'<tr><td>'+d.no+'</td><td>'+d.r.menu+'</td><td><span class="kode">'+esc(d.r.kode)+'</span></td><td>'+esc(d.b.n)+'<small>'+esc(labelPenerima(d.st))+'</small></td><td class="r">'+(ada(d.r.dpp)?rp(d.r.dpp):'—')+'</td><td class="r">'+(ada(d.r.jumlah)?rp(d.r.jumlah):'—')+'</td></tr>').join('')+'</tbody></table>'+
+      g.L.map(d=>'<tr><td>'+d.no+'</td><td>'+d.r.menu+'</td><td><span class="kode">'+esc(d.r.kode)+'</span>'+(objekAsli(d.r)?'<small>'+esc(objekAsli(d.r))+'</small>':'')+'</td><td>'+esc(d.b.n)+'<small>'+esc(labelPenerima(d.st))+'</small></td><td class="r">'+(ada(d.r.dpp)?rp(d.r.dpp):'—')+'</td><td class="r">'+(ada(d.r.jumlah)?rp(d.r.jumlah):'—')+'</td></tr>').join('')+'</tbody></table>'+
       kerjaDok(g.L,g.spt,g.masa,mode,pakai,gi===0,'h3')+'</section>'; });
   return {isi:h,nama:'Keranjang '+D.length+' biaya'};
 }
