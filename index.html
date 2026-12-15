@@ -14,14 +14,20 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#0E5E5A">
-<link rel="canonical" href="https://pemandu-pemotongan-pph-badan.netlify.app/">
+<meta name="author" content="Andreas Zebua (taxyapper · @tax.in.talk)">
+<meta name="copyright" content="© 2026 Andreas Zebua (taxyapper). Materi berlisensi CC BY-NC-ND 4.0; kode dan desain hak cipta dilindungi.">
+<meta name="robots" content="index, follow, noai, noimageai">
+<meta name="version" content="1.14">
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.id">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pemandu Pemotongan PPh atas Biaya WP Badan","url":"https://potputbadan.taxyapper.my.id/","applicationCategory":"EducationalApplication","inLanguage":"id","softwareVersion":"1.14","author":{"@type":"Person","name":"Andreas Zebua","alternateName":"taxyapper","sameAs":["https://taxyapper.my.id","https://instagram.com/tax.in.talk"]},"copyrightHolder":{"@type":"Person","name":"Andreas Zebua"},"copyrightYear":2026,"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/"}</script>
+<link rel="canonical" href="https://potputbadan.taxyapper.my.id/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
 <meta property="og:site_name" content="Pemandu Pemotongan PPh atas Biaya WP Badan">
 <meta property="og:title" content="Pemandu Pemotongan PPh atas Biaya WP Badan">
 <meta property="og:description" content="Cek PPh yang wajib dipotong atas biaya perusahaan: tarif, DPP, kode objek pajak, bukti potong, dan langkah Coretax bergambar. Alat bantu edukasi, bukan aplikasi resmi DJP.">
-<meta property="og:url" content="https://pemandu-pemotongan-pph-badan.netlify.app/">
-<meta property="og:image" content="https://pemandu-pemotongan-pph-badan.netlify.app/og-image.png">
+<meta property="og:url" content="https://potputbadan.taxyapper.my.id/">
+<meta property="og:image" content="https://potputbadan.taxyapper.my.id/og-image.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -29,7 +35,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Pemandu Pemotongan PPh atas Biaya WP Badan">
 <meta name="twitter:description" content="Cek PPh yang wajib dipotong atas biaya perusahaan: tarif, DPP, kode objek pajak, bukti potong, dan langkah Coretax bergambar.">
-<meta name="twitter:image" content="https://pemandu-pemotongan-pph-badan.netlify.app/og-image.png">
+<meta name="twitter:image" content="https://potputbadan.taxyapper.my.id/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;700&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
@@ -302,6 +308,12 @@ table.data td.grp{background:var(--kertas);font-family:var(--display);font-weigh
 .kaki{padding:6px 0 40px;font-size:.9rem;color:var(--tinta-2);max-width:78ch}
 .kaki p{margin:0 0 10px;line-height:1.6}
 .kaki a{color:var(--tinta);text-underline-offset:3px}
+/* v1.14: catatan hak cipta dan lisensi */
+.kaki .hakcipta{margin:18px 0 0;padding:12px 16px;border:2px solid var(--tinta);border-radius:12px;background:#FFF6EC;line-height:1.6}
+.kaki .hakcipta b.hc{color:var(--tinta)}
+.kaki .hakcipta a.lis{font-weight:700}
+.kaki .hakcipta .cc{display:inline-block;font:700 .72rem ui-monospace,monospace;background:var(--tinta);color:#fff;border-radius:6px;padding:1px 6px;letter-spacing:.3px}
+.kaki .hakcipta .ver{font-size:.8rem;color:var(--tinta-2);margin:4px 0 0}
 @media(max-width:560px){
   .pilihan,.pilihan.rapat{grid-template-columns:1fr 1fr;gap:7px}
   .pilihan button{padding:8px 10px}
@@ -601,6 +613,12 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 <footer class="wrap kaki">
   <p>Disusun oleh <b>Andreas Zebua</b>, Asisten Penyuluh Terampil KPP Pratama Bandung Bojonagara, sebagai <b>alat bantu edukasi pribadi</b>. Ini bukan aplikasi resmi Direktorat Jenderal Pajak.</p>
   <p>Masukan atau perbaikan: email <a href="mailto:taxyapper@gmail.com">taxyapper@gmail.com</a> atau Instagram <a href="https://instagram.com/tax.in.talk" target="_blank" rel="noopener"><b>@tax.in.talk</b></a>. Butuh penjelasan resmi? Hubungi <b>Kring Pajak 1500200</b> atau KPP terdaftar.</p>
+  <div class="hakcipta" id="hak-cipta">
+    <p><b class="hc">© 2026 Andreas Zebua (taxyapper · @tax.in.talk).</b> Hak cipta dilindungi undang-undang (UU No. 28 Tahun 2014 tentang Hak Cipta).</p>
+    <p>Materi panduan, teks penjelasan, dan gambar langkah berlisensi <a class="lis" href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.id" target="_blank" rel="license noopener"><span class="cc">CC BY-NC-ND 4.0</span> Atribusi-NonKomersial-TanpaTurunan</a>. Anda boleh membagikan tautan atau salinan apa adanya untuk keperluan belajar, dengan menyebut <b>taxyapper (@tax.in.talk)</b> dan alamat situs ini. Tidak boleh dijual, dipakai untuk kepentingan komersial, diubah, atau diterbitkan ulang sebagai karya sendiri.</p>
+    <p>Kode program, tampilan, dan logika pemandu: hak cipta dilindungi, tidak berlisensi terbuka. Penyalinan situs, penggunaan untuk melatih atau mengisi model AI, dan pengambilan data otomatis tanpa izin tertulis tidak diperkenankan. Gambar tangkapan layar aplikasi Coretax tetap milik Direktorat Jenderal Pajak; tanda dan susunan langkahnya karya taxyapper. Izin lain: <a href="mailto:taxyapper@gmail.com">taxyapper@gmail.com</a>.</p>
+    <p class="ver">Versi 1.14, 15 Desember 2026</p>
+  </div>
 </footer>
 <div class="vmodal" id="vmodal" hidden role="dialog" aria-modal="true" aria-labelledby="vmodal-judul">
   <div class="vmodal-kotak">
@@ -2199,18 +2217,18 @@ const CSS_DOK='@page{size:A4;margin:14mm}*{box-sizing:border-box}html{-webkit-te
  '.kanal-judul{display:block;margin-top:6px;font-weight:700}ul.kanal{margin:4px 0;padding-left:1.15em;font-size:10pt}ul.kanal li{margin:3px 0}'+
  '.it{border:1px solid #E0D7C6;border-radius:8px;padding:6px 10px;margin:6px 0;break-inside:avoid}.it ul{margin:4px 0 0;padding-left:1.1em}'+
  '.grup{border-top:4px solid var(--w);margin-top:24px}.grup>h2{color:var(--w)}.tenggat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.tenggat div{border:1px solid #0E5E5A;border-radius:8px;padding:6px 10px;font-size:10pt}.tenggat b{display:block}'+
- 'footer{margin-top:28px;font-size:9pt;color:#4A6866}'+
+ 'footer{margin-top:28px;font-size:9pt;color:#4A6866}.lisensi{border:1.5px solid #0E5E5A;border-radius:8px;padding:6px 10px;background:#FFF6EC;color:#0E5E5A;break-inside:avoid}.lisensi a{color:#0E5E5A}'+
  '@media print{body{background:#fff}.alat{display:none}table.halaman{max-width:none}.jl-atas,.jl-bawah{padding:0 0 4px}.jl-bawah{padding:4px 0 0}main{padding:8px 0;max-width:none}a{color:inherit}}'+
  '@media screen{table.halaman>thead,table.halaman>tfoot{display:none}}@media(max-width:620px){main{padding:16px 14px 26px}.tenggat{grid-template-columns:1fr}th,td{font-size:9.5pt;padding:4px 5px}.alat-t{display:none}}';
 function rakitDok(judul,isi,G){
   const peta=Object.keys(G).length?'<script>(function(){var G='+JSON.stringify(G).replace(/</g,'\\u003c')+';var a=document.querySelectorAll("img[data-g]");for(var i=0;i<a.length;i++){a[i].src=G[a[i].getAttribute("data-g")]||"";}})();<\/script>':'';
   const atas='<div class="jl-atas"><span><b>taxyapper</b> | Pemandu Pemotongan PPh atas Biaya WP Badan</span><span>taxyapper.my.id</span></div>';
-  const bawah='<div class="jl-bawah"><span>by <b>taxyapper</b>, Instagram <b>@tax.in.talk</b></span><span>taxyapper.my.id</span></div>';
-  return '<!DOCTYPE html>\n<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="taxyapper (@tax.in.talk), taxyapper.my.id"><title>'+esc(judul)+'</title><style>'+CSS_DOK+'</style></head><body>'+
+  const bawah='<div class="jl-bawah"><span>by <b>taxyapper</b>, Instagram <b>@tax.in.talk</b></span><span>© 2026 taxyapper, CC BY-NC-ND 4.0</span><span>taxyapper.my.id</span></div>';
+  return '<!DOCTYPE html>\n<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Andreas Zebua (taxyapper, @tax.in.talk), taxyapper.my.id"><meta name="copyright" content="© 2026 Andreas Zebua (taxyapper). Materi berlisensi CC BY-NC-ND 4.0."><meta name="robots" content="noai, noimageai"><link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.id"><title>'+esc(judul)+'</title><style>'+CSS_DOK+'</style></head><body>'+
     '<div class="alat"><span class="alat-merek"><b>taxyapper</b> <a href="https://taxyapper.my.id">taxyapper.my.id</a></span><span class="alat-t">Simpan sebagai PDF: Cetak › tujuan “Simpan sebagai PDF”.</span><button type="button" onclick="window.print()">Cetak / simpan PDF</button></div>'+
     '<table class="halaman"><thead><tr><td>'+atas+'</td></tr></thead><tfoot><tr><td>'+bawah+'</td></tr></tfoot><tbody><tr><td><main>'+isi+
     '<footer><div class="kaki-merek"><a class="wm" href="https://taxyapper.my.id">taxyapper</a><p>Panduan ini dibuat dengan <b>Pemandu Pemotongan PPh atas Biaya WP Badan</b> dari taxyapper. Ikuti Instagram <b>@tax.in.talk</b> untuk materi pajak lainnya, dan buka <a href="https://taxyapper.my.id">taxyapper.my.id</a> untuk alat bantu lain.</p></div>'+
-    '<p>Alat bantu edukasi pribadi, bukan aplikasi resmi DJP. Hasilnya panduan, bukan keputusan. Isian pada sebagian gambar sudah disesuaikan dengan transaksi ini; angka lain di gambar adalah contoh dari materi edukasi. Penjelasan resmi: Kring Pajak 1500200 atau KPP terdaftar. Masukan: taxyapper@gmail.com, Instagram @tax.in.talk, linktr.ee/taxyapper.</p></footer></main></td></tr></tbody></table>'+peta+'</body></html>';
+    '<p>Alat bantu edukasi pribadi, bukan aplikasi resmi DJP. Hasilnya panduan, bukan keputusan. Isian pada sebagian gambar sudah disesuaikan dengan transaksi ini; angka lain di gambar adalah contoh dari materi edukasi. Penjelasan resmi: Kring Pajak 1500200 atau KPP terdaftar. Masukan: taxyapper@gmail.com, Instagram @tax.in.talk, linktr.ee/taxyapper.</p><p class="lisensi"><b>© 2026 Andreas Zebua (taxyapper, @tax.in.talk).</b> Hak cipta dilindungi UU No. 28 Tahun 2014. Materi berlisensi CC BY-NC-ND 4.0 (<a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.id">creativecommons.org/licenses/by-nc-nd/4.0</a>): boleh dibagikan apa adanya untuk belajar dengan menyebut taxyapper dan potputbadan.taxyapper.my.id, tidak untuk komersial, tanpa diubah. Tidak boleh dipakai untuk melatih AI. Tangkapan layar Coretax milik DJP.</p></footer></main></td></tr></tbody></table>'+peta+'</body></html>';
 }
 async function buatDok(asal,mode,prog){
   const pakai=new Set();
