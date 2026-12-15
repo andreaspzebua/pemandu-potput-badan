@@ -75,6 +75,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 .kepala h1 span{display:block;font-size:.5em;font-weight:500;letter-spacing:0;margin-top:.35em;color:var(--tinta-2)}
 .kepala h1 span a{color:var(--tinta);text-decoration:underline;text-decoration-color:var(--koral);text-decoration-thickness:3px;text-underline-offset:4px;font-weight:700}
 .kepala h1 span a:hover{background:var(--stabilo);border-radius:4px}
+/* v1.15: label versi + catatan versi */
+.kepala h1 button.versi{display:inline-block;vertical-align:middle;margin-left:8px;font:700 .8em var(--kode);background:var(--stabilo);color:var(--tinta);border:2px solid var(--tinta);border-radius:999px;padding:1px 10px;cursor:pointer;line-height:1.5;white-space:nowrap}
+.kepala h1 button.versi span{display:inline;font:700 1em system-ui,sans-serif;margin:0 0 0 2px;color:inherit}
+.kepala h1 button.versi:hover,.kepala h1 button.versi[aria-expanded="true"]{background:#fff}
+.catatan-versi{position:absolute;z-index:60;width:min(380px,calc(100vw - 24px));max-height:min(70vh,480px);overflow:auto;background:#fff;border:2px solid var(--tinta);border-radius:14px;box-shadow:6px 6px 0 var(--tinta);padding:14px 18px}
+.catatan-versi .cv-kepala{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
+.catatan-versi h2{font-size:1.15rem;margin:0}
+.catatan-versi .cv-tutup{border:0;background:none;font-size:1.4rem;line-height:1;cursor:pointer;color:var(--tinta);padding:2px 6px}
+.catatan-versi section{padding:8px 0;border-top:1px dashed var(--garis)}
+.catatan-versi section:first-of-type{border-top:0}
+.catatan-versi h3{display:flex;justify-content:space-between;gap:10px;font-size:1rem;margin:0 0 4px;color:#C4502F}
+.catatan-versi h3 small{font-family:var(--kode);font-weight:400;color:var(--tinta-2);font-size:.8rem}
+.catatan-versi ul{margin:0;padding-left:1.2em}
+.catatan-versi li{margin:3px 0;line-height:1.45}
+@media print{.catatan-versi,.kepala h1 button.versi{display:none!important}}
 .kepala .sub{max-width:62ch;color:var(--tinta-2);margin:.6em 0 0}
 .tab{display:flex;gap:5px;margin:8px 0 0;padding:0;list-style:none;overflow-x:auto;scrollbar-width:none}
 .tab::-webkit-scrollbar{display:none}
@@ -513,7 +528,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 <body>
 <div class="pita"><div class="wrap">Alat bantu edukasi pribadi, <b>bukan aplikasi resmi DJP</b>. Hasilnya panduan, bukan keputusan.</div></div>
 <header class="wrap kepala">
-  <h1>Pemandu Pemotongan PPh atas Biaya WP Badan <span>by <a href="https://taxyapper.my.id" target="_blank" rel="noopener">taxyapper</a></span></h1>
+  <h1>Pemandu Pemotongan PPh atas Biaya WP Badan <span>by <a href="https://taxyapper.my.id" target="_blank" rel="noopener">taxyapper</a> <button type="button" class="versi" id="versi-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="catatan-versi">Versi 1.15 <span aria-hidden="true">ⓘ</span></button></span></h1>
   <p class="sub">Untuk staf keuangan perusahaan swasta dan bendahara sekolah swasta: biaya apa, dibayar ke siapa, lalu pemandu menunjukkan PPh yang dipotong, tarif, DPP, kode objek pajak, bukti potong, dan langkah Coretax bergambar.</p>
   <details class="urgensi">
     <summary>Mengapa perlu dicek?</summary>
@@ -522,6 +537,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
     <p>Pemandu ini juga memuat pajak atas belanja <strong>dana revitalisasi sekolah swasta</strong> (yayasan): upah tukang, honor tenaga ahli dan panitia, material, dan sewa alat. Lihat pos khusus RV·1 sampai RV·3 di bagian bawah tahap Jenis biaya.</p>
   </details>
 </header>
+<div id="catatan-versi" class="catatan-versi" role="dialog" aria-label="Catatan versi" hidden></div>
 <main class="wrap">
   <ul class="tab" role="tablist">
     <li><button role="tab" id="t-cara" aria-controls="p-cara" aria-selected="false">Cara<span class="lg"> menggunakan</span></button></li>
@@ -2346,6 +2362,32 @@ renderPemandu(); renderPeta(); renderKeranjang();
 window.__uji={resolve,daftarA,daftarB,daftarC,setS:o=>{s=o;},getS:()=>s,getK:()=>keranjang,CONTOH,hasil:o=>{s=Object.assign({},o);posPilih=null;editIdx=null;tahap=3;renderPemandu();},buatDok,nilaiGbr,gambarT,TOPENG};
 }
 if(typeof module!=='undefined') module.exports={resolve,daftarA,daftarB,daftarC,terjawab,KATALOG,PANDU,pasal17,tarifTER,itemB};
+</script>
+<script>
+/* ---------- Catatan versi (v1.15) ---------- */
+(function(){
+const LOG_VERSI=[
+ ['1.15','15 Des 2026',['Keranjang: petunjuk mengulang langkah kini tampil sebelum panduan penerbitan.','Instruksi kode objek pajak menyebut Nama Objek Pajak seperti di Coretax.','Gambar panduan menampilkan isian tiap bukti potong bila lebih dari satu.','Label versi dan catatan versi.']],
+ ['1.14','15 Des 2026',['Catatan hak cipta dan lisensi (CC BY-NC-ND 4.0).','Watermark @tax.in.talk by taxyapper di gambar panduan.']],
+ ['1.13','14 Des 2026',['Unduhan HTML/PDF lebih rapi dan bermerek taxyapper.']],
+ ['1.12','11 Des 2026',['Video tutorial di tab Cara menggunakan.']],
+ ['1.11','11 Des 2026',['Formulir masukan di tab Hubungi saya.']],
+ ['1.10','10 Des 2026',['Tampilan baru bergaya taxyapper.']],
+ ['1.9','9 Des 2026',['Pos khusus dana revitalisasi sekolah swasta.']],
+ ['1.x','',['Keranjang biaya, unduhan PDF, dan panduan Coretax bergambar.']]
+];
+const vb=document.getElementById('versi-btn'), cv=document.getElementById('catatan-versi');
+if(!vb||!cv) return;
+cv.innerHTML='<div class="cv-kepala"><h2>Catatan versi</h2><button type="button" class="cv-tutup" aria-label="Tutup catatan versi">×</button></div>'+
+  LOG_VERSI.map(v=>'<section><h3>Versi '+v[0]+(v[1]?' <small>'+v[1]+'</small>':'')+'</h3><ul>'+v[2].map(x=>'<li>'+x+'</li>').join('')+'</ul></section>').join('');
+const letak=()=>{ const r=vb.getBoundingClientRect(), w=cv.offsetWidth; cv.style.top=(r.bottom+window.scrollY+8)+'px'; cv.style.left=(Math.max(12,Math.min(r.left,document.documentElement.clientWidth-w-12))+window.scrollX)+'px'; };
+const buka=b=>{ cv.hidden=!b; vb.setAttribute('aria-expanded',String(b)); if(b){ letak(); cv.querySelector('.cv-tutup').focus(); } };
+vb.addEventListener('click',e=>{ e.stopPropagation(); buka(cv.hidden); });
+cv.addEventListener('click',e=>{ if(e.target.closest('.cv-tutup')){ buka(false); vb.focus(); } });
+document.addEventListener('click',e=>{ if(!cv.hidden && !cv.contains(e.target) && e.target!==vb && !vb.contains(e.target)) buka(false); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !cv.hidden){ buka(false); vb.focus(); } });
+window.addEventListener('resize',()=>{ if(!cv.hidden) letak(); });
+})();
 </script>
 </body>
 </html>
