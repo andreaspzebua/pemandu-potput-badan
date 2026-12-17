@@ -19,7 +19,7 @@
 <meta name="robots" content="index, follow, noai, noimageai">
 <meta name="version" content="1.16">
 <link rel="license" href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.id">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pemandu Pemotongan PPh atas Biaya WP Badan","url":"https://potputbadan.taxyapper.my.id/","applicationCategory":"EducationalApplication","inLanguage":"id","softwareVersion":"1.16","author":{"@type":"Person","name":"Andreas Zebua","alternateName":"taxyapper","sameAs":["https://taxyapper.my.id","https://instagram.com/tax.in.talk"]},"copyrightHolder":{"@type":"Person","name":"Andreas Zebua"},"copyrightYear":2026,"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pemandu Pemotongan PPh atas Biaya WP Badan","url":"https://potputbadan.taxyapper.my.id/","applicationCategory":"EducationalApplication","inLanguage":"id","softwareVersion":"1.2","author":{"@type":"Person","name":"Andreas Zebua","alternateName":"taxyapper","sameAs":["https://taxyapper.my.id","https://instagram.com/tax.in.talk"]},"copyrightHolder":{"@type":"Person","name":"Andreas Zebua"},"copyrightYear":2026,"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/"}</script>
 <link rel="canonical" href="https://potputbadan.taxyapper.my.id/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
@@ -46,6 +46,7 @@
    1. TOKEN DESAIN  (warna & huruf; sekeluarga dengan pemandu instansi)
    ========================================================== */
 :root{
+  color-scheme:light;
   --kertas:#FFF6EC; --garis:#F1E4D4; --koral:#FF8A65; --lembar:#FFFFFF;
   --tinta:#0E5E5A; --tinta-2:#4A6866; --stempel:#0E5E5A; --stabilo:#FFB59C; --merah:#B3261E;
   --c21:#B85300; --c23:#A61E63; --c42:#5B3FA8; --c26:#0E6E7A; --c15:#14609C; --cnol:#5C6B66; --ckaj:#B3261E;
@@ -528,12 +529,192 @@ body{padding-bottom:env(safe-area-inset-bottom)}
 @media(max-width:560px){.vmodal{padding:8px}.vmodal-bar a{display:none}}
 @media print{.vid-kartu,.vmodal,.tautan-vid{display:none!important}}
 @media (prefers-reduced-motion:reduce){.vmodal-kotak{animation:none}.vid-thumb:hover img,.vid-thumb:hover .vid-play{transform:none}}
+
+/* v1.17 Mode kalkulator */
+.mode-pilih{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 14px}
+.mode-pilih>span{font-size:.9rem;color:var(--tinta-2);margin-right:2px}
+.mode-pilih .seg-mode{display:inline-flex;border:2px solid var(--tinta);border-radius:999px;overflow:hidden;background:#fff}
+.mode-pilih button{border:0;background:#fff;color:var(--tinta);padding:6px 14px;font:700 .92rem var(--display);cursor:pointer}
+.mode-pilih button+button{border-left:2px solid var(--tinta)}
+.mode-pilih button[aria-pressed="true"]{background:var(--tinta);color:#fff}
+.mode-pilih button:not([aria-pressed="true"]):hover{background:var(--stabilo)}
+.kal{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,1fr);gap:22px;align-items:start;margin-top:18px}
+.kal-form{display:grid;gap:4px}
+.kf{padding:12px 0;border-top:1.5px solid var(--garis)}
+.kf:first-child{border-top:0;padding-top:4px}
+.kf-label{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-family:var(--display);font-weight:700;font-size:1rem;margin:0 0 7px}
+.kf-label .belum{font:700 .72rem var(--teks);background:#FFE3D8;color:#8A3B1F;border-radius:999px;padding:1px 8px}
+.kf .seg{display:flex;flex-wrap:wrap;gap:6px}
+.kf .seg button{background:#fff;border:2px solid var(--tinta);border-radius:10px;padding:6px 12px;font:700 .93rem var(--display);color:var(--tinta);line-height:1.25;text-align:left}
+.kf .seg button:hover{background:#FFEDE4}
+.kf .seg button[aria-pressed="true"]{background:var(--tinta);color:#fff}
+.kf .ket{font-size:.86rem;color:var(--tinta-2);margin:6px 0 0}
+.kf .rupiah{margin-top:0}
+.kf .rupiah input{font-size:1.2rem;padding:7px 6px;width:15ch}
+.kf .masa-pilih{margin-top:0}
+.kf .cepat{margin-top:6px}
+.kf details.kf-info{margin-top:6px;font-size:.88rem;color:var(--tinta-2)}
+.kf details.kf-info>summary{cursor:pointer;color:var(--stempel);font-weight:700;width:max-content;list-style:none}
+.kf details.kf-info>summary::-webkit-details-marker{display:none}
+.kf details.kf-info>summary::before{content:"+ "}
+.kf details.kf-info[open]>summary::before{content:"− "}
+.kf details.kf-info p{margin:4px 0 0;max-width:70ch}
+.kf details.materi{margin-top:6px}
+.kf-tunggu{font-size:.9rem;color:var(--tinta-2);padding:12px 0;border-top:1.5px solid var(--garis);margin:0}
+.kal-hasil{position:sticky;top:12px;border:2px solid var(--w,var(--tinta));border-radius:var(--r);background:#fff;padding:16px;box-shadow:4px 4px 0 var(--w,var(--tinta))}
+.kal-hasil h3{font-size:1.05rem;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.kal-hasil h3 small{font:400 .8rem var(--teks);color:var(--tinta-2)}
+.kal-hasil .cap{margin:0 0 6px}
+.kal-hasil .kh-nama{margin:0;font-family:var(--display);font-weight:700;font-size:1.05rem}
+.kal-hasil .kh-angka{margin:4px 0 2px;font:700 clamp(1.6rem,4.6vw,2.1rem) var(--kode);color:var(--w,var(--tinta));letter-spacing:-.01em}
+.kal-hasil .kh-angka.redup{color:#B9C4C2}
+.kal-hasil .rumus{margin:0;font-size:.9rem;color:var(--tinta-2)}
+.kal-hasil dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:12px 0 0;font-size:.92rem}
+.kal-hasil dt{color:var(--tinta-2)}
+.kal-hasil dd{margin:0;font-weight:700;text-align:right}
+.kal-hasil dd small{display:block;font-weight:400;font-size:.8rem;color:var(--tinta-2)}
+.kal-hasil dd.bayar{border-top:1.5px dashed var(--garis);padding-top:5px}
+.kal-hasil dt.bayar{border-top:1.5px dashed var(--garis);padding-top:5px}
+.kal-hasil .kh-lagi{margin:12px 0 0;font-size:.88rem;background:#FFF1E8;border-radius:10px;padding:8px 10px}
+.kal-hasil .kh-catat{margin-top:10px;font-size:.88rem}
+.kal-hasil .kh-catat summary{cursor:pointer;font-weight:700;color:var(--stempel)}
+.kal-hasil .kh-catat ul{margin:6px 0 0;padding-left:18px}
+.kal-hasil .kh-aksi{display:grid;gap:8px;margin-top:14px}
+.kal-hasil .kh-aksi .btn{width:100%}
+.kal-hasil .kh-aksi .btn:disabled{opacity:.45;cursor:not-allowed}
+.kal-hasil .kh-kosong{margin:0;color:var(--tinta-2);font-size:.95rem}
+@media(max-width:820px){.kal{grid-template-columns:1fr}.kal-hasil{position:static}}
+@media(max-width:420px){.kal-apung .apung-t{display:inline;font-size:.8rem;white-space:normal;line-height:1.2}}
+@media print{.mode-pilih{display:none}}
+
+/* v1.2 kalkulator dropdown */
+.mode-tab{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--tinta);border-radius:14px;overflow:hidden;margin:4px 0 18px;background:var(--kertas)}
+.mode-tab button{border:0;background:transparent;color:var(--tinta);text-align:left;padding:10px 14px;cursor:pointer;line-height:1.25}
+.mode-tab button+button{border-left:2px solid var(--tinta)}
+.mode-tab button b{display:block;font:700 1.02rem var(--display)}
+.mode-tab button small{display:block;font-size:.8rem;color:var(--tinta-2);margin-top:2px}
+.mode-tab button[aria-pressed="true"]{background:var(--tinta);color:#fff}
+.mode-tab button[aria-pressed="true"] small{color:var(--stabilo)}
+.mode-tab button:not([aria-pressed="true"]):hover{background:#FFEDE4}
+.kal-kiri{display:grid;gap:16px;min-width:0}
+.kk{border:2px solid var(--garis);border-radius:var(--r);background:#fff;padding:16px 16px 18px}
+.kk-j{display:flex;align-items:center;gap:10px;font-size:1.15rem;margin:0}
+.kk-no{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--tinta);color:#fff;font:700 .95rem var(--display);flex:none}
+.kk-sub{margin:6px 0 12px;font-size:.9rem;color:var(--tinta-2)}
+.kk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;align-items:start}
+.kk .kf{padding:0;border:0;min-width:0}
+.kk .kf.penuh,.kk #q-pos,.kk #q-biaya{grid-column:1/-1}
+.kf-atas{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px}
+.kk .kf-label{font:700 .98rem var(--display);margin:0;line-height:1.25;color:var(--tinta)}
+.tanya{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--tinta);background:#fff;color:var(--tinta);font:700 .8rem var(--display);cursor:pointer;line-height:1;padding:0}
+.tanya[aria-expanded="true"],.tanya:hover{background:var(--tinta);color:#fff}
+.kk select{width:100%;font:1rem var(--teks);color:var(--tinta);background:#fff;border:2px solid var(--tinta);border-radius:10px;padding:9px 10px;min-height:44px;cursor:pointer}
+.kk select:disabled{opacity:1;background:var(--kertas);cursor:default}
+.kk .kf.kosong select,.kk .kf.kosong .kotak{border-color:var(--koral);border-style:dashed}
+.kk .kf-dua{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}
+.kk .ket{font-size:.85rem;color:var(--tinta-2);margin:5px 0 0;line-height:1.4}
+.kk .rupiah .kotak{width:100%}
+.kk .rupiah input{width:100%;font-size:1.25rem}
+.kf-bantu{margin-top:8px;font-size:.88rem;color:var(--tinta-2);background:var(--kertas);border-radius:10px;padding:8px 10px}
+.kf-bantu p{margin:0 0 4px}.kf-bantu p:last-child{margin:0}
+.kk .catat.awas,.kk details.materi{max-width:none!important}
+@media(max-width:600px){.kk-grid{grid-template-columns:1fr}.kk{padding:14px 12px}.mode-tab button{padding:9px 10px}.mode-tab button small{font-size:.74rem}}
+@media print{.mode-tab{display:none}}
+.cara-mode{border:2px solid var(--tinta);border-radius:var(--r);background:#fff;padding:16px 18px;margin:14px 0 18px;max-width:900px}
+.cara-mode h3{font-size:1.2rem;margin:0 0 6px}.cara-mode>p{margin:0 0 10px}
+.cara-mode-dua{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:8px}
+.cara-mode-dua>div{background:var(--kertas);border-radius:12px;padding:10px 12px}
+.cara-mode-dua b{font-family:var(--display)}.cara-mode-dua p{margin:4px 0 0;font-size:.95rem}
+
+/* v1.2 Kalkulator PPh 21 */
+.tab button.tab-k21{background:#FFE3D8}
+.tab button.tab-k21::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--koral);margin-left:6px;vertical-align:middle}
+.pos-k21{display:inline-block;margin-top:6px;background:var(--koral);color:#3B1408;font:700 .74rem var(--display);border-radius:999px;padding:2px 9px}
+.k21-cap{display:inline-block;background:var(--koral);color:#3B1408;font:800 .78rem var(--display);border-radius:999px;padding:3px 11px;margin-bottom:6px}
+.k21-iklan{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:14px 0;border:2px solid var(--tinta);border-radius:var(--r);background:#FFF1E8;padding:14px 16px;box-shadow:4px 4px 0 var(--koral)}
+.k21-iklan>div{flex:1 1 280px}.k21-iklan b{display:block;font:700 1.08rem var(--display)}.k21-iklan>div>span:last-child{display:block;font-size:.9rem;color:var(--tinta-2);margin-top:2px}
+.k21-kepala{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:flex-start;margin-bottom:14px}
+.k21-kepala h2{font-size:clamp(1.5rem,3.8vw,2rem)}.k21-kepala p{max-width:70ch;margin:6px 0 0}
+.k21-kepala-aksi{display:flex;gap:8px;flex-wrap:wrap}
+.k21-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(290px,1fr);gap:20px;align-items:start}
+.k21-kiri{display:grid;gap:16px;min-width:0}
+.k21-lebar{margin-top:16px}
+.k21-teks{width:100%;font:1rem var(--teks);color:var(--tinta);background:#fff;border:2px solid var(--tinta);border-radius:10px;padding:9px 10px;min-height:44px}
+.k21-seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--tinta);border-radius:10px;overflow:hidden;min-height:44px}
+.k21-seg button{border:0;background:#fff;color:var(--tinta);font:700 .95rem var(--display);cursor:pointer}
+.k21-seg button+button{border-left:2px solid var(--tinta)}
+.k21-seg button[aria-pressed="true"]{background:var(--tinta);color:#fff}
+.k21-sd{grid-template-columns:1fr auto 1fr!important;align-items:center}.k21-sd span{font-size:.85rem;color:var(--tinta-2)}
+.k21-baris{display:grid}
+.k21-r{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(130px,190px);gap:10px;align-items:center;padding:8px 0;border-top:1.5px dashed var(--garis)}
+.k21-r:first-child{border-top:0}
+.k21-r label{font-weight:700;font-size:.95rem;line-height:1.25}.k21-r label small{display:block;font-weight:400;font-size:.8rem;color:var(--tinta-2);margin-top:2px}
+.k21-r.total{border-top:2px solid var(--tinta);margin-top:4px}
+.k21-no{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--kertas);font:700 .78rem var(--kode);color:var(--tinta-2)}
+.k21-rp{display:flex;align-items:center;border:2px solid var(--tinta);border-radius:10px;background:#fff;padding:0 10px;min-height:42px}
+.k21-rp span{font-size:.85rem;color:var(--tinta-2);font-weight:700}
+.k21-rp input{border:0;outline:0;background:transparent;width:100%;min-width:0;text-align:right;font:700 1rem var(--kode);color:var(--tinta);padding:8px 0 8px 6px}
+.k21-rp.ro{background:#EAF3F2;border-style:dashed}
+.k21-rp:has(input:disabled){opacity:.4;background:var(--kertas)}
+.k21-rp:focus-within{outline:3px solid var(--stabilo);outline-offset:1px}
+.kf .k21-rp{margin-top:6px}
+.k21-cek{display:flex;gap:8px;align-items:center;font-weight:700;font-size:.95rem;cursor:pointer}
+.k21-cek input{width:20px;height:20px;accent-color:var(--tinta)}
+.k21-mini{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:12px}
+.k21-mini th,.k21-mini td{border-bottom:1px solid var(--garis);padding:5px 6px;text-align:left}
+.k21-mini td:nth-child(2),.k21-mini td:nth-child(3){text-align:right;font-family:var(--kode);white-space:nowrap}
+.k21-cepat{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.k21-cepat button{background:#fff;border:1.5px dashed var(--tinta-2);border-radius:999px;padding:4px 12px;font-size:.88rem;cursor:pointer;color:var(--tinta)}
+.k21-cepat button:hover{background:var(--stabilo);border-style:solid}
+.k21-tt{display:grid;gap:6px}
+.k21-tt-h,.k21-tt-r{display:grid;grid-template-columns:minmax(80px,.8fr) 1fr 1fr;gap:8px;align-items:center}
+.k21-tt-h{font-size:.8rem;color:var(--tinta-2);font-weight:700}
+.k21-tt-r>span{font-weight:700;font-size:.92rem}.k21-tt-r.off>span{opacity:.4}
+.k21-tt .k21-rp{min-height:38px}.k21-tt .k21-rp input{padding:6px 0 6px 4px;font-size:.92rem}
+.k21-hasil .k21-lihat{display:grid;gap:3px;font-size:.82rem;color:var(--tinta-2);margin:0 0 10px}
+.k21-hasil select{font:700 .95rem var(--teks);color:var(--tinta);border:2px solid var(--tinta);border-radius:10px;padding:7px 8px;min-height:42px;background:#fff}
+.k21-tot{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.k21-tot div{background:var(--kertas);border-radius:10px;padding:7px 8px;font-size:.76rem;color:var(--tinta-2)}
+.k21-tot b{display:block;font:700 .9rem var(--kode);color:var(--tinta);margin-top:2px;white-space:nowrap}
+.k21-sim,.k21-a1{width:100%;border-collapse:collapse;font-size:.92rem}
+.k21-sim th{font-size:.8rem;color:var(--tinta-2);text-align:right;padding:6px 8px;border-bottom:2px solid var(--tinta);white-space:nowrap}
+.k21-sim th:first-child,.k21-sim td:first-child{text-align:left}
+.k21-sim td{padding:7px 8px;border-bottom:1px solid var(--garis);text-align:right;font-family:var(--kode);white-space:nowrap}
+.k21-sim td:first-child{font-family:var(--teks);font-weight:700}
+.k21-sim tbody tr{cursor:pointer}.k21-sim tbody tr:hover{background:#FFF1E8}
+.k21-sim tr.pilih{background:#FFE3D8}
+.k21-sim tr[data-akhir] td{border-top:2px dashed var(--c21)}
+.k21-sim tfoot td{font-weight:700;border-top:2px solid var(--tinta);border-bottom:0}
+.k21-tag{font:700 .72rem var(--kode);background:var(--stabilo);border-radius:6px;padding:1px 5px;margin-left:4px}
+.k21-a1 td{padding:6px 8px;border-bottom:1px solid var(--garis)}.k21-a1 td:last-child{text-align:right;font-family:var(--kode);white-space:nowrap}
+.k21-a1 tr.sub td{font-weight:700}.k21-a1 tr.total td{font-weight:700;font-size:1.05rem;border-top:2px solid var(--tinta);background:#FFF1E8}
+.k21-langkah{margin:8px 0;padding-left:20px}.k21-langkah li{margin:6px 0}
+.scroll{overflow-x:auto}
+@media(max-width:860px){.k21-grid{grid-template-columns:minmax(0,1fr)}.k21-hasil{position:static}}
+.k21-grid>*,.k21-kiri>*,#p-pph21 .kk{min-width:0}
+@media(max-width:520px){#p-pph21 .kk{padding:14px 10px}.k21-r{gap:8px}.k21-tt-r .k21-rp{padding:0 6px}}
+@media(max-width:520px){.k21-r{grid-template-columns:24px minmax(0,1fr);}.k21-r .k21-rp{grid-column:2}.k21-tt-h{display:none}.k21-tt-r{grid-template-columns:1fr 1fr}.k21-tt-r>span{grid-column:1/-1}.k21-tot{grid-template-columns:1fr}}
+
+.k21-lain{margin-top:6px;border-top:1.5px dashed var(--garis);padding-top:6px}
+.k21-lain>summary{cursor:pointer;font-weight:700;color:var(--stempel);font-size:.92rem;padding:6px 0}
+.k21-r{grid-template-columns:minmax(0,1fr) minmax(130px,200px)!important}
+.k21-bpjs-baris{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.k21-bpjs-baris select{flex:1 1 220px;font:1rem var(--teks);color:var(--tinta);border:2px solid var(--tinta);border-radius:10px;padding:8px 10px;min-height:44px;background:#fff}
+.k21-lipat{padding:0}.k21-lipat>summary{cursor:pointer;padding:14px 16px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.k21-lipat>summary b{font:700 1.05rem var(--display)}.k21-lipat>summary span{font-size:.88rem;color:var(--tinta-2)}
+.k21-lipat>div{padding:0 16px 16px}
+#p-pph21 .mode-tab{margin-top:0}
+@media(max-width:520px){.k21-r{grid-template-columns:minmax(0,1fr)!important}.k21-r .k21-rp{grid-column:1}}
+.k21-tot{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}.k21-tot b{font-size:.84rem;white-space:normal;overflow-wrap:anywhere}
+.k21-bno .k21-r{grid-template-columns:28px minmax(0,1fr) minmax(130px,200px)!important}
+.k21-d{margin-top:12px;font-size:.88rem}.k21-d .k21-no{margin-right:6px}
+@media(max-width:520px){.k21-bno .k21-r{grid-template-columns:24px minmax(0,1fr)!important}.k21-bno .k21-r .k21-rp{grid-column:2}}
 </style>
 </head>
 <body>
 <div class="pita"><div class="wrap">Alat bantu edukasi pribadi, <b>bukan aplikasi resmi DJP</b>. Hasilnya panduan, bukan keputusan.</div></div>
 <header class="wrap kepala">
-  <h1>Pemandu Pemotongan PPh atas Biaya WP Badan <span>by <a href="https://taxyapper.my.id" target="_blank" rel="noopener">taxyapper</a> <button type="button" class="versi" id="versi-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="catatan-versi">Versi 1.16 <span aria-hidden="true">ⓘ</span></button></span></h1>
+  <h1>Pemandu Pemotongan PPh atas Biaya WP Badan <span>by <a href="https://taxyapper.my.id" target="_blank" rel="noopener">taxyapper</a> <button type="button" class="versi" id="versi-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="catatan-versi">Versi 1.2 <span aria-hidden="true">ⓘ</span></button></span></h1>
   <p class="sub">Untuk staf keuangan perusahaan swasta dan bendahara sekolah swasta: biaya apa, dibayar ke siapa, lalu pemandu menunjukkan PPh yang dipotong, tarif, DPP, kode objek pajak, bukti potong, dan langkah Coretax bergambar.</p>
   <details class="urgensi">
     <summary>Mengapa perlu dicek?</summary>
@@ -547,6 +728,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
   <ul class="tab" role="tablist">
     <li><button role="tab" id="t-cara" aria-controls="p-cara" aria-selected="false">Cara<span class="lg"> menggunakan</span></button></li>
     <li><button role="tab" id="t-pemandu" aria-controls="p-pemandu" aria-selected="true">Pemandu</button></li>
+    <li><button role="tab" id="t-pph21" aria-controls="p-pph21" aria-selected="false" class="tab-k21">Kalkulator PPh 21<span class="lg"> pegawai</span></button></li>
     <li><button role="tab" id="t-keranjang" aria-controls="p-keranjang" aria-selected="false">Keranjang<span class="lg"> biaya</span> <span class="badge" id="jml-keranjang" hidden>0</span></button></li>
     <li><button role="tab" id="t-peta" aria-controls="p-peta" aria-selected="false">Peta<span class="lg"> biaya &amp; kode</span></button></li>
     <li><button role="tab" id="t-hubungi" aria-controls="p-hubungi" aria-selected="false">Hubungi<span class="lg"> saya</span></button></li>
@@ -564,9 +746,18 @@ body{padding-bottom:env(safe-area-inset-bottom)}
         <div class="vid-aksi"><button class="vid-tombol" type="button" data-video><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 4l15 8-15 8z" fill="currentColor"/></svg>Putar video</button><a class="vid-yt" href="https://youtu.be/YWtvtNTxZwU" target="_blank" rel="noopener">Buka di YouTube</a></div>
       </div>
     </section>
-    <p class="cara-intro">Pemandu ini menuntun Anda dari <b>satu biaya</b> sampai <b>bukti potong dan SPT Masa di Coretax</b>. Jawab tiga pertanyaan (biaya apa, dibayar ke siapa, berapa nilainya), lalu pemandu menyusun lembar kendali, panduan Coretax bergambar yang isiannya sudah disesuaikan, dan file yang bisa diunduh. Butuh 1 sampai 3 menit per biaya.</p>
+    <p class="cara-intro">Pemandu ini menuntun Anda dari <b>satu biaya</b> sampai <b>bukti potong dan SPT Masa di Coretax</b>. Isi tiga hal (biaya apa, dibayar ke siapa, berapa nilainya), lalu pemandu menyusun lembar kendali, panduan Coretax bergambar yang isiannya sudah disesuaikan, dan file yang bisa diunduh. Butuh 1 sampai 3 menit per biaya.</p>
+    <section class="cara-mode" id="cara-0" aria-labelledby="judul-cara-0">
+      <h3 id="judul-cara-0">Pilih cara mengisi: Tanya jawab atau Kalkulator</h3>
+      <p>Di bagian atas tab Pemandu ada dua tombol: <b>Tanya jawab</b> dan <b>Kalkulator</b>. Klik salah satunya; pilihan Anda diingat browser ini dan bisa diganti kapan saja tanpa kehilangan isian.</p>
+      <div class="cara-mode-dua">
+        <div><b>Kalkulator</b> (bawaan)<p>Pilih pos biaya, lalu semua isian tampil di satu lembar dalam bentuk dropdown: jenis biaya, penerima, dokumen pajak, nilai, dan masa pajak. Kotak <b>Hasil</b> di samping (di HP: di bawah) langsung menghitung PPh, kode objek pajak, bukti potong, dan SPT Masa. Isian yang tidak berlaku tidak ditampilkan, misalnya SKET untuk sewa bangunan atau jasa konstruksi. Klik tanda <b>?</b> untuk penjelasan tiap isian.</p></div>
+        <div><b>Tanya jawab</b><p>Dituntun satu pertanyaan demi satu pertanyaan dalam tiga tahap (biaya, penerima, nilai), dengan penjelasan di setiap pilihan. Cocok untuk yang baru belajar.</p></div>
+      </div>
+      <p class="kecil">Kedua cara memakai hitungan yang sama dan berakhir di lembar kendali, panduan Coretax, dan keranjang yang sama. Langkah 1 sampai 3 di bawah ditulis untuk Tanya jawab; di Kalkulator isiannya sama, hanya tampil sekaligus.</p>
+    </section>
     <nav class="cara-daftar" aria-label="Isi cara menggunakan"><ol>
-      <li><a href="#cara-1">Pilih jenis biaya</a></li><li><a href="#cara-2">Tentukan penerima</a></li><li><a href="#cara-3">Isi nilai dan masa pajak</a></li>
+      <li><a href="#cara-0">Tanya jawab atau Kalkulator</a></li><li><a href="#cara-1">Pilih jenis biaya</a></li><li><a href="#cara-2">Tentukan penerima</a></li><li><a href="#cara-3">Isi nilai dan masa pajak</a></li>
       <li><a href="#cara-4">Baca lembar kendali</a></li><li><a href="#cara-5">Ikuti panduan Coretax</a></li><li><a href="#cara-6">Lebih dari satu biaya: keranjang</a></li>
       <li><a href="#cara-7">Unduh hasil dan panduan</a></li><li><a href="#cara-8">Fitur lain</a></li></ol></nav>
     <ol class="cara-langkah">
@@ -599,12 +790,13 @@ body{padding-bottom:env(safe-area-inset-bottom)}
         <ul><li>Hasilnya satu file HTML yang bisa dibuka tanpa internet.</li><li>Untuk PDF, buka file itu lalu klik <b>Cetak / simpan PDF</b>.</li></ul></div>
         <figure><button class="cara-gbr" data-zoomcara aria-label="Perbesar gambar"><img src="img/cara-7.webp" alt="Tangkapan layar panel unduh dengan pilihan ringkas dan lengkap" width="1200" height="380" loading="lazy"></button><figcaption>Panel unduh: ringkas atau lengkap.</figcaption></figure></li>
       <li id="cara-8"><div class="cara-teks"><h3><span class="no">8</span>Fitur lain</h3>
-        <ul><li><b>Peta biaya &amp; kode</b>: tabel semua jenis biaya dengan perlakuan PPh-nya untuk penerima orang pribadi dan badan, bisa dicari.</li><li><b>Hubungi saya</b>: kirim pertanyaan atau masukan.</li><li>Tombol <b>Ubah jawaban</b> dan <b>Biaya baru</b> ada di atas lembar kendali.</li></ul>
+        <ul><li><b>Kalkulator PPh 21</b> (tab tersendiri, untuk HRD/payroll) punya dua mode. <b>Bulanan</b>: isi PTKP, masa pajak, gaji, tunjangan, dan bonus/lembur bulan itu untuk PPh 21 TER dan BPMP. <b>Tahunan</b>: isi penghasilan bruto setahun per baris seperti BPA1, pengurang, dan PPh yang sudah dipotong, untuk PPh 21 masa terakhir (Pasal 17); bisa juga diperkirakan dari isian Bulanan. Isi <b>Nama pegawai</b> supaya bukti potong di keranjang berlabel nama. Keduanya bisa <b>Gross</b> atau <b>Gross-up</b> dan menghitung BPJS otomatis. Tombol <b>Panduan BPMP/BPA1</b> membuka panduan Coretax dengan angka itu. Pos Gaji di Pemandu diberi label <b>Ada Kalkulator PPh 21</b>.</li><li><b>Peta biaya &amp; kode</b>: tabel semua jenis biaya dengan perlakuan PPh-nya untuk penerima orang pribadi dan badan, bisa dicari.</li><li><b>Hubungi saya</b>: kirim pertanyaan atau masukan.</li><li>Tombol <b>Ubah jawaban</b> dan <b>Biaya baru</b> ada di atas lembar kendali.</li></ul>
         <p class="kecil">Pemandu ini alat bantu edukasi pribadi, bukan aplikasi resmi DJP. Untuk kasus abu-abu, simpan dasar keputusan Anda dan tanyakan ke KPP atau Kring Pajak 1500200.</p></div></li>
     </ol>
     <div class="navbawah"><button class="btn kanan" data-tabke="pemandu">Mulai di Pemandu →</button></div>
   </section>
   <section class="panel" id="p-pemandu" role="tabpanel" aria-labelledby="t-pemandu"></section>
+  <section class="panel" id="p-pph21" role="tabpanel" aria-labelledby="t-pph21" hidden></section>
   <section class="panel" id="p-keranjang" role="tabpanel" aria-labelledby="t-keranjang" hidden></section>
   <section class="panel" id="p-peta" role="tabpanel" aria-labelledby="t-peta" hidden></section>
   <section class="panel" id="p-hubungi" role="tabpanel" aria-labelledby="t-hubungi" hidden>
@@ -639,7 +831,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}
     <p><b class="hc">© 2026 Andreas Zebua (taxyapper · @tax.in.talk).</b> Hak cipta dilindungi undang-undang (UU No. 28 Tahun 2014 tentang Hak Cipta).</p>
     <p>Materi panduan, teks penjelasan, dan gambar langkah berlisensi <a class="lis" href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.id" target="_blank" rel="license noopener"><span class="cc">CC BY-NC-ND 4.0</span> Atribusi-NonKomersial-TanpaTurunan</a>. Anda boleh membagikan tautan atau salinan apa adanya untuk keperluan belajar, dengan menyebut <b>taxyapper (@tax.in.talk)</b> dan alamat situs ini. Tidak boleh dijual, dipakai untuk kepentingan komersial, diubah, atau diterbitkan ulang sebagai karya sendiri.</p>
     <p>Kode program, tampilan, dan logika pemandu: hak cipta dilindungi, tidak berlisensi terbuka. Penyalinan situs, penggunaan untuk melatih atau mengisi model AI, dan pengambilan data otomatis tanpa izin tertulis tidak diperkenankan. Gambar tangkapan layar aplikasi Coretax tetap milik Direktorat Jenderal Pajak; tanda dan susunan langkahnya karya taxyapper. Izin lain: <a href="mailto:taxyapper@gmail.com">taxyapper@gmail.com</a>.</p>
-    <p class="ver">Versi 1.16, 15 Desember 2026</p>
+    <p class="ver">Versi 1.2, 15 Desember 2026</p>
   </div>
 </footer>
 <div class="vmodal" id="vmodal" hidden role="dialog" aria-modal="true" aria-labelledby="vmodal-judul">
@@ -1340,7 +1532,9 @@ function tenggatHari(m,tgl){ const [y,b]=m.split('-').map(Number); const d=new D
 
 function tahapLengkap(i){ return lengkap(DAFTAR[i](s),s); }
 function bolehKe(i){ for(let j=0;j<Math.min(i,3);j++) if(!tahapLengkap(j)) return false; return true; }
-function htmlTahap(){ return '<ol class="tahap">'+JUDUL.map((j,i)=>'<li><button data-tahap="'+i+'"'+(i===tahap?' aria-current="step"':'')+(bolehKe(i)?'':' disabled')+' class="'+(i<tahap?'selesai':'')+'"><b>'+(i+1)+'. '+j[0]+'</b><small>'+j[1]+'</small></button></li>').join('')+'</ol>'; }
+const JUDUL_KAL=[['Kalkulator','Pilih biaya, isi semua kolom',0],['Hasil','Lembar kendali dan panduan',3]];
+function htmlTahap(){ if(modeKal) return '';
+  return '<ol class="tahap">'+JUDUL.map((j,i)=>'<li><button data-tahap="'+i+'"'+(i===tahap?' aria-current="step"':'')+(bolehKe(i)?'':' disabled')+' class="'+(i<tahap?'selesai':'')+'"><b>'+(i+1)+'. '+j[0]+'</b><small>'+j[1]+'</small></button></li>').join('')+'</ol>'; }
 
 function blokQ(id){
   const q=Q[id]; let h='<div class="q" id="q-'+id+'"><h3>'+q.t+'</h3>'+(q.h?'<p class="bantu">'+q.h+'</p>':'')+(q.m?'<details class="materi"><summary>'+q.m.j+'</summary><div class="materi-isi">'+q.m.h+'</div></details>':'');
@@ -1361,6 +1555,9 @@ function blokQ(id){
   return h+'</div>';
 }
 let cariBiaya='', ddBuka=true, posPilih=null, cariGlobal=false;
+/* v1.17: mode kalkulator (default) atau tanya-jawab */
+const SIMPAN_MODE='pemandu-wp-badan-mode';
+let modeKal=true; try{ modeKal=localStorage.getItem(SIMPAN_MODE)!=='tj'; }catch(e){}
 function posAktif(){ if(posPilih) return posPilih; const b=itemB(s.biaya); return b?b.pos[0]:null; }
 function htmlDdBiaya(){
   const P=posAktif()?posB(posAktif()):null;
@@ -1390,7 +1587,7 @@ function htmlKategori(){
     const G=POS.filter(x=>x.bag===bg);
     if(bg==='revit'){ h+='<div class="pos-bag rv-bag">'+BAGIAN_POS[bg]+'</div><p class="kecil" style="max-width:78ch;margin:0 0 8px">Untuk bendahara sekolah swasta yang membelanjakan dana revitalisasi dari Kemendikdasmen. Sekolah swasta memakai NPWP yayasan dan diperlakukan seperti WP badan swasta: tidak memungut PPh 22 dan PPN, tetapi tetap memotong PPh 21, PPh 23, dan PPh Final 4(2). Pekerjaan fisiknya wajib swakelola oleh P2SP, bukan diborongkan ke kontraktor.</p>'+htmlRevit(true)+'<div class="pos-grid">'+G.map(x=>'<button data-pos="'+x.id+'" class="rv"><span class="pos-kode">'+kodePos(x)+'</span><b>'+esc(x.n)+'</b><span class="pos-c">'+esc(x.contoh)+'</span><span class="pos-n">'+isiPos(x.id).length+' jenis biaya</span></button>').join('')+'</div>'; continue; }
     h+='<div class="pos-bag">'+BAGIAN_POS[bg]+'</div><div class="pos-grid">'+G.map(x=>{ const n=isiPos(x.id).length;
-      return '<button data-pos="'+x.id+'"'+(x.nonkas!=null?' class="nonkas"':'')+'><span class="pos-kode">'+kodePos(x)+'</span><b>'+esc(x.n)+'</b><span class="pos-c">'+esc(x.contoh)+'</span><span class="pos-n">'+(x.nonkas!=null?'tanpa pemotongan':n===1?'1 jenis biaya':n+' jenis biaya')+'</span></button>'; }).join('')+'</div>';
+      return '<button data-pos="'+x.id+'"'+(x.nonkas!=null?' class="nonkas"':'')+'><span class="pos-kode">'+kodePos(x)+'</span><b>'+esc(x.n)+'</b><span class="pos-c">'+esc(x.contoh)+'</span><span class="pos-n">'+(x.nonkas!=null?'tanpa pemotongan':n===1?'1 jenis biaya':n+' jenis biaya')+'</span>'+(isiPos(x.id).some(i=>i.t==='peg_tetap')?'<span class="pos-k21">Ada Kalkulator PPh 21</span>':'')+'</button>'; }).join('')+'</div>';
   }
   return h;
 }
@@ -1452,12 +1649,13 @@ const CONTOH=[
 const htmlCara = () => '<p class="cara-link"><span class="ik" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg></span> Baru pertama kali? <button class="tautan" data-tabke="cara">Baca cara menggunakan pemandu ini</button> atau <button class="tautan-vid" type="button" data-video><span class="bul" aria-hidden="true"><svg viewBox="0 0 24 24" width="11" height="11"><path d="M6 4l15 8-15 8z" fill="#FF8A65"/></svg></span>Tonton video tutorial</button></p>';
 function renderPemandu(fokus){
   if(tahap===3){ renderHasil(); return; }
-  const ids=DAFTAR[tahap](s); let h=htmlCara()+htmlBarK()+htmlTahap(), ok=true;
+  if(modeKal){ renderKal(fokus); return; }
+  const ids=DAFTAR[tahap](s); let h=htmlCara()+htmlMode()+htmlBarK()+htmlTahap(), ok=true;
   h+='<h2 class="judul-tahap">'+['Biaya apa yang dikeluarkan?','Siapa yang menerima penghasilannya?','Angka dan dokumennya'][tahap]+'</h2>';
   h+='<p class="kecil">'+['Mulai dari pos biayanya di laporan keuangan, lalu jenis biayanya. Setelah itu tentukan penerima penghasilan, isi nilainya, dan hasilnya tersusun dalam satu lembar kendali.','Status penerima menentukan pasal PPh. Tidak dipotong adalah jawaban yang sah dan sering muncul.','Hanya angka yang memengaruhi PPh. Semua nilai tanpa PPN.'][tahap]+'</p>';
   if(tahap===0&&pesanK){ h+='<div class="catat info k-pesan"><b>✓ '+esc(pesanK)+'</b> masuk keranjang. Keranjang berisi '+keranjang.length+' biaya. Catat biaya berikutnya di bawah, atau <button class="btn sekunder mini" data-keranjang="buka">buka Keranjang biaya</button></div>'; pesanK=''; }
   if(tahap===2&&!ids.length) h+='<div class="catat info">Tidak perlu angka: untuk biaya ini perusahaan tidak membuat bukti potong. Lanjut ke hasil.</div>';
-  for(const id of ids){ h+=blokQ(id); if(!terjawab(id,s)){ ok=false; break; } }
+  for(const id of ids){ h+=blokQ(id); if(id==='biaya'&&itemB(s.biaya)&&itemB(s.biaya).t==='peg_tetap') h+=K21_IKLAN; if(!terjawab(id,s)){ ok=false; break; } }
   if(tahap>=1&&ok){ const r=resolve(s); if(r) h+=htmlPutusan(r); }
   if(tahap===1&&opsi('penerima',s).length===1) h=h.replace('<div class="q" id="q-penerima">','<div class="q" id="q-penerima"><p class="kecil" style="margin:0 0 4px">Untuk biaya ini hanya ada satu kemungkinan penerima.</p>');
   if(tahap===2){
@@ -1476,22 +1674,168 @@ function renderPemandu(fokus){
 function segarkanNav(){ const b=$('#lanjut'); if(b) b.disabled=!tahapLengkap(tahap); const tk=$('#tambah-k'); if(tk) tk.disabled=!tahapLengkap(tahap); $$('.tahap button',elP).forEach((x,i)=>x.disabled=!bolehKe(i)); }
 function aturPenerima(){ const b=itemB(s.biaya); if(!b) return; const o=opsiPenerima(b); if(o.length===1) s.penerima=o[0]; else if(s.penerima&&!o.includes(s.penerima)) delete s.penerima; }
 function bersihkan(){ // buang jawaban yang tidak relevan lagi
-  const sah=new Set(daftarA(s).concat(daftarB(s),daftarC(s),['masa']));
+  const sah=new Set(daftarA(s).concat(daftarB(s),daftarC(s),['masa','label']));
   for(const key of Object.keys(s)) if(!sah.has(key)) delete s[key];
 }
 
+/* ==========================================================
+   v1.17 MODE KALKULATOR: semua isian dalam satu halaman, hasil langsung terhitung.
+   Isian yang tampil tetap diatur daftarA/daftarB/daftarC, jadi isian yang tidak relevan
+   (mis. SKET untuk PPh final lain) otomatis tidak muncul. Mesin hitung = resolve() yang sama.
+   ========================================================== */
+const LABEL_KAL={penerima:'Penerima penghasilan',dokop:'Dokumen pajak dari penerima',dokbdn:'Dokumen pajak dari penerima',bentuk:'Bentuk badan pemilik SKET',lnjenis:'Jenis penerima luar negeri',
+  kons:'Jenis jasa konstruksi',sbu:'Sertifikat penyedia jasa',pasang:'Jenis pekerjaan',pkons:'Vendor pengusaha jasa konstruksi bersertifikat (SBU/SKK)?',kontrak:'Isi kontrak',
+  ptkp:'Status PTKP per 1 Januari',masapeg:'Masa pajak pegawai',kegiatan:'Jenis kegiatan',lisensi:'Hak yang didapat dari langganan',dgt:'Formulir DGT',p3b:'Tarif menurut P3B',
+  nilai:'Nilai tagihan / penghasilan bruto (tanpa PPN)',rinci:'Komponen bukan fee jasa dirinci dan ada buktinya?',kurang:'Jumlah komponen yang dikeluarkan dari DPP',adasc:'Service charge atau biaya fasilitas ditagih terpisah?',sc:'Service charge / biaya fasilitas',
+  upahhari:'Upah sehari',hari:'Jumlah hari kerja yang dibayar',brutoth:'Penghasilan bruto setahun',iuran:'Iuran JHT/JP bagian pegawai setahun',zakat:'Zakat lewat perusahaan setahun',pphsebelum:'PPh 21 yang sudah dipotong lewat BPMP tahun ini',bulan:'Jumlah bulan bekerja tahun ini',masa:'Masa pajak (bulan pembayaran)'};
+/* Isian bawaan yang aman: perlakuan umum (tanpa dokumen/fasilitas). Pengguna tinggal mengubahnya bila perlu. */
+const BAWAAN_KAL={dokop:'none',dokbdn:'none',rinci:'tidak',adasc:'tidak',pkons:'tidak'};
+const abLengkap = st => lengkap(daftarA(st),st)&&lengkap(daftarB(st),st);
+/* Dokumen pajak penerima (SKET/SKB/surat pernyataan) disembunyikan bila tidak mengubah hasil apa pun,
+   misalnya PPh Final sewa tanah/bangunan, jasa konstruksi, hadiah undian, atau PPh 21 jasa pekerjaan bebas.
+   Diuji dengan semua kemungkinan isian yang belum dijawab; tampil lagi bila ada satu saja yang berbeda. */
+const DOK_KEY = st => st.penerima==='op'?'dokop':st.penerima==='badan'?'dokbdn':null;
+const tandaR = st => { const r=resolve(st); return r?[r.k,r.kode,r.cap,r.menu,r.fasilitas,r.dokFas].join('|'):'x'; };
+function variasiKal(st,key){ // semua kombinasi isian pilihan yang belum dijawab (tahap 1–2), maks. 64
+  let L=[st];
+  for(let putaran=0;putaran<4;putaran++){ const B=[]; let ubah=false;
+    for(const c of L){ const id=daftarA(c).concat(daftarB(c)).find(x=>x!==key&&c[x]==null&&Q[x]&&opsi(x,c).length);
+      if(!id){ B.push(c); continue; } ubah=true; for(const o of opsi(id,c)) B.push(Object.assign({},c,{[id]:o[0]})); }
+    L=B.slice(0,64); if(!ubah) break; }
+  return L;
+}
+const CACHE_DOK=new Map();
+function dokRelevan(st){
+  const key=DOK_KEY(st); if(!key) return true;
+  const dasar=Object.assign({},st); delete dasar[key]; delete dasar.bentuk; if(!ada(dasar.nilai)) dasar.nilai=1e7;
+  const kunci=JSON.stringify(dasar); if(CACHE_DOK.has(kunci)) return CACHE_DOK.get(kunci);
+  let beda=false;
+  for(const v of Q[key].o.map(x=>x[0]).filter(x=>x!=='none')){
+    for(const x of variasiKal(Object.assign({},dasar,{[key]:v}),key)){
+      const y=Object.assign({},x,{[key]:'none'}); delete y.bentuk;
+      for(const z of variasiKal(y,key)) if(tandaR(z)!==tandaR(x)){ beda=true; break; }
+      if(beda) break; }
+    if(beda) break; }
+  CACHE_DOK.set(kunci,beda); return beda;
+}
+function idKal(st=s){ if(!st.biaya) return []; const sembunyi=st.penerima&&!dokRelevan(st)?DOK_KEY(st):null;
+  const L=daftarA(st).slice(1).concat(daftarB(st)).filter(id=>id!==sembunyi&&!(sembunyi==='dokbdn'&&id==='bentuk')); return abLengkap(st)?L.concat(daftarC(st)):L; }
+function isiBawaanKal(){ for(let i=0;i<6;i++){ let ubah=false; const L=s.biaya?daftarA(s).concat(daftarB(s),abLengkap(s)?daftarC(s):[]):[];
+    for(const id of L) if(BAWAAN_KAL[id]&&s[id]==null){ s[id]=BAWAAN_KAL[id]; ubah=true; }
+    const key=s.penerima&&DOK_KEY(s); if(key&&s[key]!=='none'&&!dokRelevan(s)){ s[key]='none'; delete s.bentuk; ubah=true; }
+    if(!ubah) break; } }
+function htmlMode(){ return '<div class="mode-tab" role="group" aria-label="Cara mengisi">'+[['tj','Tanya jawab','Dituntun langkah demi langkah sampai panduan Coretax'],['kal','Kalkulator','Satu lembar isian, hasil langsung tampil']].map(m=>'<button type="button" data-mode="'+m[0]+'" aria-pressed="'+((m[0]==='kal')===modeKal)+'"><b>'+m[1]+'</b><small>'+m[2]+'</small></button>').join('')+'</div>'; }
+function setMode(kal){
+  modeKal=kal; try{ localStorage.setItem(SIMPAN_MODE,kal?'kal':'tj'); }catch(e){}
+  if(tahap<3){ if(kal){ isiBawaanKal(); tahap=0; } else { tahap=2; for(let i=0;i<3;i++) if(!tahapLengkap(i)){ tahap=i; break; } } }
+  renderPemandu(); const m=$('.mode-tab',elP); if(m) m.scrollIntoView({block:'nearest'});
+}
+const bantuBuka=new Set();
+function bantuKal(id,teks){ return '<button type="button" class="tanya" data-bantu="'+id+'" aria-expanded="'+bantuBuka.has(id)+'" aria-controls="bantu-'+id+'" title="Penjelasan">?</button>'; }
+function isiBantu(id,html){ return '<div class="kf-bantu" id="bantu-'+id+'"'+(bantuBuka.has(id)?'':' hidden')+'>'+html+'</div>'; }
+function fieldKal(id){
+  const q=Q[id], label=LABEL_KAL[id]||q.t, isi=terjawab(id,s)&&!(id!=='masa'&&ANGKA[id]==null&&s[id]==null);
+  let h='<div class="kf'+(id==='nilai'?' penuh':'')+(isi?'':' kosong')+'" id="q-'+id+'"><div class="kf-atas"><label class="kf-label" id="lb-'+id+'" for="in-'+(id==='masa'?'masa-b':id)+'">'+esc(label)+'</label>'+(q.h||q.m?bantuKal(id):'')+'</div>';
+  if(ANGKA[id]){
+    const jenis=ANGKA[id], v=s[id];
+    h+='<div class="rupiah"><span class="kotak">'+(jenis==='rp'?'Rp':'')+'<input id="in-'+id+'" data-angka="'+id+'" inputmode="numeric" autocomplete="off" value="'+(ada(v)?v.toLocaleString('id-ID'):'')+'" placeholder="0">'+(jenis!=='rp'?'<span class="sat">'+jenis+'</span>':'')+'</span></div>';
+    if(id==='nilai') h+='<div class="cepat">'+[[2500000,'Rp2,5 juta'],[5000000,'Rp5 juta'],[10000000,'Rp10 juta'],[25000000,'Rp25 juta'],[100000000,'Rp100 juta']].map(c=>'<button type="button" data-isi="nilai:'+c[0]+'">'+c[1]+'</button>').join('')+'</div>';
+  }else if(id==='masa'){
+    const [my,mb]=(s.masa||masaDefault()).split('-');
+    h+='<div class="kf-dua"><select id="in-masa-b" data-masa aria-label="Bulan masa pajak">'+BULAN.map((n,i)=>{ const v=String(i+1).padStart(2,'0'); return '<option value="'+v+'"'+(v===mb?' selected':'')+'>'+n+'</option>'; }).join('')+'</select>'+
+       '<select id="in-masa-t" data-masa aria-label="Tahun masa pajak">'+TAHUN_MASA().map(y=>'<option'+(String(y)===my?' selected':'')+'>'+y+'</option>').join('')+'</select></div>';
+  }else{
+    const o=opsi(id,s), pil=o.find(x=>x[0]===s[id]);
+    h+='<select id="in-'+id+'" data-pilih="'+id+'"'+(o.length===1&&pil?' disabled':'')+'>'+(pil?'':'<option value="" selected disabled>Pilih…</option>')+o.map(x=>'<option value="'+x[0]+'"'+(s[id]===x[0]?' selected':'')+'>'+esc(x[1])+'</option>').join('')+'</select>';
+    if(pil&&pil[2]) h+='<p class="ket">'+pil[2]+'</p>';
+    if(id==='penerima'&&o.length===1) h+='<p class="ket">Untuk biaya ini hanya ada satu kemungkinan penerima.</p>';
+  }
+  if(q.h||q.m) h+=isiBantu(id,(q.h?'<p>'+q.h+'</p>':'')+(q.m?'<details class="materi"><summary>'+q.m.j+'</summary><div class="materi-isi">'+q.m.h+'</div></details>':''));
+  return h+'</div>';
+}
+function fieldPosKal(P){
+  let o='';
+  for(const bg of Object.keys(BAGIAN_POS)) o+='<optgroup label="'+esc(BAGIAN_POS[bg])+'">'+POS.filter(x=>x.bag===bg).map(x=>'<option value="'+x.id+'"'+(x===P?' selected':'')+'>'+esc(kodePos(x)+' '+x.n)+(x.nonkas!=null?' (tanpa pemotongan)':'')+'</option>').join('')+'</optgroup>';
+  return '<div class="kf'+'" id="q-pos"><div class="kf-atas"><label class="kf-label" for="in-pos">Pos biaya di laporan keuangan</label>'+bantuKal('pos')+'</div><select id="in-pos" data-kpos>'+o+'</select><p class="ket">'+esc(BAGIAN_POS[P.bag])+(P.contoh?'. Contoh: '+esc(P.contoh):'')+'</p>'+
+    isiBantu('pos','<p>'+Q.biaya.h+'</p><p>Tidak tahu posnya? Klik <b>Ulang dari awal</b>, lalu pakai kotak <b>Cari langsung</b>.</p>')+'</div>';
+}
+function fieldBiayaKal(P){
+  const L=isiPos(P.id), b=itemB(s.biaya), ok=b&&L.includes(b);
+  return '<div class="kf'+(ok?'':' kosong')+'" id="q-biaya"><div class="kf-atas"><label class="kf-label" for="in-kbiaya">Jenis biaya</label></div><select id="in-kbiaya" data-kbiaya'+(L.length===1&&ok?' disabled':'')+'>'+(ok?'':'<option value="" selected disabled>Pilih jenis biaya ('+L.length+')…</option>')+
+    L.map(x=>'<option value="'+x.id+'"'+(x===b?' selected':'')+'>'+esc(x.n)+'</option>').join('')+'</select>'+(ok?'<p class="ket">'+esc(ringkasItem(b))+'</p>':'')+'</div>';
+}
+function htmlHasilKal(){
+  if(!s.biaya) return '';
+  const ids=idKal(), kosong=ids.filter(id=>!terjawab(id,s)), siap=abLengkap(s)&&bolehKe(3);
+  const daftarKosong='<p class="kh-lagi">Lengkapi: '+kosong.map(id=>esc(LABEL_KAL[id]||Q[id].t)).join('; ')+'.</p>';
+  const r=abLengkap(s)?resolve(s):null;
+  if(!r) return '<h3>Hasil</h3><p class="kh-kosong">Hasil PPh dan kode objek pajak muncul di sini begitu isian di samping lengkap.</p>'+(kosong.length?daftarKosong:'');
+  const angka=siap&&ada(r.jumlah), F=[];
+  if(r.kode&&r.menu) F.push(['Kode objek pajak',k(r.kode)+(objekAsli(r)?'<small>'+esc(objekAsli(r))+'</small>':'')]);
+  if(r.menu){ F.push(['Bukti potong',r.menu]); F.push(['SPT Masa',r.spt==='21'?'PPh 21/26':'PPh Unifikasi']); }
+  if(siap&&ada(r.dpp)&&r.menu) F.push([r.menu==='BP21'||r.menu==='BPMP'||r.menu==='BP26'?'Bruto/DPP':'DPP',rp(r.dpp)]);
+  if(r.menu&&r.fasilitas) F.push(['Fasilitas',r.fasilitas]);
+  let bayar='';
+  if(angka&&r.menu&&r.hitung!=='bpa1'){ const bruto=r.hitung==='ptt'?s.upahhari*(s.hari||1):(r.item.t==='sewa_tb'?r.dpp:s.nilai); if(ada(bruto)) bayar='<dt class="bayar">Dibayarkan ke penerima</dt><dd class="bayar">'+rp(bruto-r.jumlah)+'</dd>'; }
+  if(angka&&r.hitung==='bpa1'&&r.bpa1&&r.bpa1.kurang<0) bayar='<dt class="bayar">Lebih potong</dt><dd class="bayar">'+rp(-r.bpa1.kurang)+'<small>Dikembalikan ke pegawai</small></dd>';
+  const n=keranjang.length, ubah=editIdx!=null;
+  let h='<h3>Hasil <small>'+(siap?'otomatis':'sementara')+'</small></h3><span class="cap">'+r.cap+'</span><p class="kh-nama">'+r.nama+'</p>'+
+    (r.menu||ada(r.jumlah)?'<p class="kh-angka'+(angka?'':' redup')+'">'+(angka?rp(r.jumlah):'Rp…')+'</p>':'')+'<p class="rumus">'+r.rumus+'</p>'+
+    (F.length||bayar?'<dl>'+F.map(f=>'<dt>'+f[0]+'</dt><dd>'+f[1]+'</dd>').join('')+bayar+'</dl>':'');
+  if(kosong.length) h+=daftarKosong;
+  if(r.catatan&&r.catatan.length) h+='<details class="kh-catat"><summary>Catatan ('+r.catatan.length+')</summary><ul>'+r.catatan.map(c=>'<li>'+c+'</li>').join('')+'</ul></details>';
+  const dis=siap?'':' disabled';
+  h+='<div class="kh-aksi">'+
+    (ubah?'<button class="btn" data-keranjang="selesai"'+dis+'>Simpan perubahan, buka keranjang →</button>'
+      :n?'<button class="btn" data-keranjang="selesai"'+dis+'>Sudah semua, lihat keranjang ('+(n+1)+' biaya) →</button><button class="btn sekunder" data-tahap="3"'+dis+'>Lembar kendali biaya ini</button>'
+        :'<button class="btn" data-tahap="3"'+dis+'>Lembar kendali dan panduan Coretax →</button>')+
+    '<button class="btn sekunder" data-keranjang="tambah"'+dis+'>'+(ubah?'Simpan perubahan, catat biaya lain':'+ Masukkan ke keranjang, catat biaya lain')+'</button></div>';
+  return h;
+}
+function warnaKal(){ const r=s.biaya&&abLengkap(s)?resolve(s):null; return r?WARNA[r.k]:'var(--tinta)'; }
+function apungKal(){ const r=s.biaya&&abLengkap(s)&&bolehKe(3)?resolve(s):null; return r&&ada(r.jumlah)&&r.menu?r.nama+': '+rp(r.jumlah):'Salah pilih?'; }
+function segarkanKal(){ isiBawaanKal(); const a=$('#kal-hasil'); if(a){ a.innerHTML=htmlHasilKal(); a.style.setProperty('--w',warnaKal()); } const t=$('.apung-t',elP); if(t) t.textContent=apungKal(); $$('.tahap button',elP).forEach(x=>x.disabled=!bolehKe(+x.dataset.tahap));
+  for(const id of idKal()){ const f=$('#q-'+id,elP); if(f) f.classList.toggle('kosong',!terjawab(id,s)); } }
+function renderKal(fokus){
+  if(s.biaya) isiBawaanKal();
+  const P=posAktif()?posB(posAktif()):null;
+  let h=htmlCara()+htmlMode()+htmlBarK();
+  if(pesanK){ h+='<div class="catat info k-pesan"><b>✓ '+esc(pesanK)+'</b> masuk keranjang. Keranjang berisi '+keranjang.length+' biaya. Catat biaya berikutnya di bawah, atau <button class="btn sekunder mini" data-keranjang="buka">buka Keranjang biaya</button></div>'; pesanK=''; }
+  if(!P){
+    h+='<h2 class="judul-tahap">Biaya apa yang dikeluarkan?</h2><p class="kecil">Pilih pos biayanya di laporan keuangan. Setelah itu semua isian tampil dalam satu lembar, dan hasil PPh langsung terhitung.</p><div class="q" id="q-biaya" style="padding-top:6px">'+htmlKategori()+'</div>';
+  }else{
+    const C=s.biaya&&abLengkap(s)?daftarC(s):[], AB=idKal().filter(id=>!C.includes(id)), nonkas=P.nonkas!=null;
+    let k1='<section class="kk" id="kal-form"><h3 class="kk-j"><span class="kk-no">1</span>Data biaya</h3><p class="kk-sub">Pilih dari daftar. Isian yang tidak berlaku untuk biaya ini tidak ditampilkan.</p><div class="kk-grid">'+fieldPosKal(P)+(nonkas?'':fieldBiayaKal(P)+AB.map(fieldKal).join(''))+'</div>';
+    if(nonkas) k1+='<div class="catat info" style="margin-top:12px"><b>Tidak ada pembayaran di pos ini.</b> '+P.ket+(P.fiskal?'<br><span class="kecil">Rekonsiliasi: '+P.fiskal+'</span>':'')+(P.nonkas?'<div class="cepat"><button type="button" data-pos="'+P.nonkas+'">Buka pos '+esc(posB(P.nonkas).n)+' →</button></div>':'')+'</div>';
+    if(P.bag==='revit') k1+=RV_SWAKELOLA+htmlRevit(false);
+    if(itemB(s.biaya)&&itemB(s.biaya).t==='peg_tetap') k1+=K21_IKLAN;
+    k1+='</section>';
+    let k2='';
+    if(s.biaya&&!nonkas) k2='<section class="kk"><h3 class="kk-j"><span class="kk-no">2</span>Nilai dan masa pajak</h3><p class="kk-sub">Semua nilai tanpa PPN. Hasil di samping ikut berubah saat Anda mengetik.</p>'+
+      (C.length?'<div class="kk-grid">'+C.map(fieldKal).join('')+'</div>':'<p class="kf-tunggu">'+(abLengkap(s)?'Tidak perlu angka: untuk biaya ini perusahaan tidak membuat bukti potong.':'Kolom nilai dan masa pajak muncul setelah data biaya lengkap.')+'</p>')+'</section>';
+    h+='<div class="kal"><div class="kal-kiri">'+k1+k2+'</div><aside class="kal-hasil" id="kal-hasil" aria-live="polite" style="--w:'+warnaKal()+'">'+(s.biaya&&!nonkas?htmlHasilKal():'<h3>Hasil</h3><p class="kh-kosong">'+(nonkas?'Pos ini tidak memerlukan pemotongan PPh.':'Pilih jenis biaya untuk mulai menghitung.')+'</p>')+'</aside></div>';
+  }
+  if(s.biaya||posPilih) h+='<div class="apung kal-apung" role="region" aria-label="Navigasi cepat"><span class="apung-t">'+esc(apungKal())+'</span><button class="btn mini" data-ulang>↺ Ulang dari awal</button></div>';
+  elP.innerHTML=h;
+  if(fokus){ const el=fokus==='kal'?$('#kal-form',elP)||$('#q-biaya',elP):$('#q-'+fokus,elP); if(el) el.scrollIntoView({block:'nearest',behavior:'smooth'}); }
+}
+function kalUlang(fokusId){ const y=window.scrollY; renderKal(); window.scrollTo(0,y); const n=fokusId&&$('#'+fokusId,elP); if(n) n.focus({preventScroll:true}); }
 elP.addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return;
   if(b.dataset.unduhmode){ pilihModeUnduh(b); return; }
   if(b.dataset.unduh){ unduhDok(b.dataset.unduh,b); return; }
+  if(b.dataset.mode){ setMode(b.dataset.mode==='kal'); return; }
+  if(b.dataset.bantu){ const id=b.dataset.bantu, w=$('#bantu-'+id,elP), buka=b.getAttribute('aria-expanded')!=='true'; b.setAttribute('aria-expanded',buka); if(w) w.hidden=!buka; if(buka) bantuBuka.add(id); else bantuBuka.delete(id); return; }
+  if(b.dataset.q&&modeKal&&tahap<3){ const y=window.scrollY; s[b.dataset.q]=b.dataset.v; bersihkan(); renderKal(); window.scrollTo(0,y); const nb=$('[data-q="'+b.dataset.q+'"][data-v="'+b.dataset.v+'"]',elP); if(nb) nb.focus({preventScroll:true}); return; }
   if(b.dataset.q){ s[b.dataset.q]=b.dataset.v; bersihkan(); const ids=DAFTAR[tahap](s); const i=ids.indexOf(b.dataset.q); renderPemandu(ids[i+1]||'x'); return; }
   if(b.dataset.pos!=null){ const id=b.dataset.pos; cariBiaya=''; cariGlobal=false; ddBuka=true;
     if(!id){ posPilih=null; delete s.biaya; bersihkan(); renderPemandu('biaya'); return; }
     posPilih=id; const L=isiPos(id);
     if(s.biaya&&!L.some(x=>x.id===s.biaya)) delete s.biaya;
     if(L.length===1&&posB(id).nonkas==null){ s.biaya=L[0].id; ddBuka=false; aturPenerima(); }
-    bersihkan(); renderPemandu(s.biaya?(DAFTAR[tahap](s)[1]||'lanjut'):'biaya'); return; }
-  if(b.dataset.biaya){ s.biaya=b.dataset.biaya; if(!posPilih||!itemB(s.biaya).pos.includes(posPilih)) posPilih=itemB(s.biaya).pos[0]; cariGlobal=false; ddBuka=false; aturPenerima(); bersihkan(); const ids=DAFTAR[tahap](s); renderPemandu(ids[1]||'lanjut'); return; }
+    bersihkan(); if(modeKal&&tahap<3){ renderKal(s.biaya?'kal':'biaya'); return; } renderPemandu(s.biaya?(DAFTAR[tahap](s)[1]||'lanjut'):'biaya'); return; }
+  if(b.dataset.biaya){ s.biaya=b.dataset.biaya; if(!posPilih||!itemB(s.biaya).pos.includes(posPilih)) posPilih=itemB(s.biaya).pos[0]; cariGlobal=false; ddBuka=false; aturPenerima(); bersihkan(); if(modeKal&&tahap<3){ renderKal('kal'); return; } const ids=DAFTAR[tahap](s); renderPemandu(ids[1]||'lanjut'); return; }
+  if(b.dataset.isi&&modeKal&&tahap<3){ const [id,v]=b.dataset.isi.split(':'); s[id]=+v; const n=$('#in-'+id); if(n) n.value=(+v).toLocaleString('id-ID'); const sbl=idKal().join(); bersihkan(); if(idKal().join()!==sbl){ const y=window.scrollY; renderKal(); window.scrollTo(0,y); } else segarkanKal(); return; }
   if(b.dataset.isi){ const [id,v]=b.dataset.isi.split(':'); s[id]=+v; renderPemandu(DAFTAR[tahap](s)[DAFTAR[tahap](s).indexOf(id)+1]||'x'); return; }
   if(b.dataset.contoh){ s=Object.assign({},CONTOH[+b.dataset.contoh][1]); posPilih=null; editIdx=null; cariGlobal=false; tahap=3; renderPemandu(); elP.scrollIntoView({block:'start'}); return; }
   if(b.dataset.tahap!=null){ const t=+b.dataset.tahap; if(bolehKe(t)){ tahap=t; if(t===0&&!s.biaya) ddBuka=true; renderPemandu(); $('.tab').scrollIntoView({block:'start'}); } return; }
@@ -1504,20 +1848,27 @@ elP.addEventListener('click',e=>{
 });
 elP.addEventListener('input',e=>{
   const t=e.target;
+  if(t.dataset.angka&&modeKal&&tahap<3){ const id=t.dataset.angka, sbl=idKal().join(); const raw=t.value.replace(/\D/g,''); const v=raw===''?undefined:parseInt(raw,10);
+    t.value=v!=null?v.toLocaleString('id-ID'):''; if(v==null) delete s[id]; else s[id]=v;
+    if(idKal().join()!==sbl){ const y=window.scrollY; renderKal(); window.scrollTo(0,y); const n=$('#in-'+id); if(n){ n.focus({preventScroll:true}); const p=n.value.length; n.setSelectionRange(p,p); } } else segarkanKal(); return; }
   if(t.dataset.angka){ const id=t.dataset.angka, sebelum=terjawab(id,s); const raw=t.value.replace(/\D/g,''); const v=raw===''?undefined:parseInt(raw,10);
     t.value=v!=null?v.toLocaleString('id-ID'):''; if(v==null) delete s[id]; else s[id]=v;
     if(terjawab(id,s)!==sebelum||$('.putus',elP)){ renderPemandu(); const n=$('#in-'+id); if(n){ n.focus(); const p=n.value.length; n.setSelectionRange(p,p); } } else segarkanNav(); return; }
   if(t.id==='in-biaya'){ cariBiaya=t.value; $('#hasil-biaya').innerHTML=htmlCariBiaya(cariBiaya,$('#dd-cari')?null:posAktif()); return; }
   if(t.matches('.bupot input')) hitungCeklis();
 });
-elP.addEventListener('change',e=>{ if(e.target.dataset&&e.target.dataset.masa!=null){ s.masa=$('#in-masa-t').value+'-'+$('#in-masa-b').value; } });
+elP.addEventListener('change',e=>{ const t=e.target;
+  if(t.dataset&&t.dataset.pilih){ s[t.dataset.pilih]=t.value; bersihkan(); kalUlang(t.id); return; }
+  if(t.dataset&&t.dataset.kpos!=null){ const id=t.value, L=isiPos(id); posPilih=id; if(s.biaya&&!L.some(x=>x.id===s.biaya)) delete s.biaya; if(L.length===1&&posB(id).nonkas==null){ s.biaya=L[0].id; aturPenerima(); } bersihkan(); kalUlang(L.length===1?'in-pos':'in-kbiaya'); return; }
+  if(t.dataset&&t.dataset.kbiaya!=null){ s.biaya=t.value; aturPenerima(); bersihkan(); kalUlang('in-kbiaya'); return; }
+  if(e.target.dataset&&e.target.dataset.masa!=null){ s.masa=$('#in-masa-t').value+'-'+$('#in-masa-b').value; if(modeKal&&tahap<3) segarkanKal(); } });
 elP.addEventListener('toggle',e=>{ if(e.target.id==='dd-cari'){ cariGlobal=e.target.open; const i=$('#in-biaya'); if(cariGlobal&&i&&matchMedia('(pointer:fine)').matches) i.focus(); return; } if(e.target.id==='dd-biaya'){ ddBuka=e.target.open; if(ddBuka){ const i=$('#in-biaya'); if(i&&matchMedia('(pointer:fine)').matches) i.focus(); } } },true);
-elP.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.angka){ const l=$('#lanjut'); if(l&&!l.disabled) l.click(); } });
+elP.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.angka&&modeKal&&tahap<3){ e.target.blur(); return; } if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.angka){ const l=$('#lanjut'); if(l&&!l.disabled) l.click(); } });
 
 /* ---------- Hasil ---------- */
 function labelOpsi(id){ const o=opsi(id,s).find(x=>x[0]===s[id]); return o?o[1]:null; }
 function ringkasJawaban(r){
-  const b=itemB(s.biaya); const P=posAktif()?posB(posAktif()):null; const L=[P?'Pos '+kodePos(P)+' '+P.n:null,b?b.n:null];
+  const b=itemB(s.biaya); const P=posAktif()?posB(posAktif()):null; const L=[P?'Pos '+kodePos(P)+' '+P.n:null,b?b.n:null,s.label?'Pegawai: '+s.label:null];
   for(const id of daftarA(s).slice(1)) L.push(labelOpsi(id));
   for(const id of daftarB(s)) if(s[id]&&s[id]!=='none') L.push(labelOpsi(id));
   if(ada(s.nilai)) L.push(rp(s.nilai)+' tanpa PPN');
@@ -1559,8 +1910,9 @@ function renderHasil(){
   let h=htmlCara()+htmlBarK()+htmlTahap();
   if(!r){ elP.innerHTML=h+'<p>Data belum lengkap.</p><button class="btn" data-tahap="0">Mulai</button>'; return; }
   h+='<div class="lembar-judul"><div><h2>Lembar kendali PPh</h2><ul class="ringkas">'+ringkasJawaban(r).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>'+
-     '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sekunder mini" data-tahap="0">Ubah jawaban</button><button class="btn sekunder mini" data-ulang>Biaya baru</button></div></div>';
+     '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sekunder mini" data-tahap="0">'+(modeKal?'Ubah isian':'Ubah jawaban')+'</button><button class="btn sekunder mini" data-ulang>Biaya baru</button></div></div>';
   h+='<div class="dua">'+kartuPajak(r)+'</div>';
+  if(r.item&&r.item.t==='peg_tetap') h+=K21_IKLAN;
   h+=htmlUang(r,s,true);
   /* data bukti potong */
   if(r.menu){
@@ -1595,7 +1947,7 @@ function renderHasil(){
     h+='<section class="bagian"><h3>'+(r.k==='kajian'?'Belum bisa dipastikan':'Tidak ada yang perlu dikerjakan di Coretax')+'</h3><p>'+(r.k==='kajian'?'Untuk objek abu-abu ini aplikasi tidak memberi jawaban pasti. Simpan dasar keputusan Anda bersama dokumen transaksinya, dan tanyakan ke KPP atau Kring Pajak 1500200 bila ragu.':'Perusahaan tidak memotong PPh atas biaya ini. Simpan faktur, invoice, dan bukti pembayarannya sebagai dokumen pendukung biaya.')+'</p></section>';
   }
   h+=htmlUnduh('hasil');
-  h+='<div class="navbawah"><button class="btn sekunder" data-tahap="'+(daftarC(s).length?2:1)+'">← Kembali</button><div class="kanan duo"><button class="btn sekunder" data-keranjang="tambah">'+(editIdx!=null?'Simpan perubahan ke keranjang':'+ Masukkan ke keranjang, catat biaya lain')+'</button><button class="btn" data-ulang>Biaya berikutnya</button></div></div>';
+  h+='<div class="navbawah"><button class="btn sekunder" data-tahap="'+(modeKal?0:daftarC(s).length?2:1)+'">'+(modeKal?'← Kembali ke kalkulator':'← Kembali')+'</button><div class="kanan duo"><button class="btn sekunder" data-keranjang="tambah">'+(editIdx!=null?'Simpan perubahan ke keranjang':'+ Masukkan ke keranjang, catat biaya lain')+'</button><button class="btn" data-ulang>Biaya berikutnya</button></div></div>';
   elP.innerHTML=h;
   for(const el of $$('.lipat-isi .pandu',elP)) pasangPandu(el,ctxPandu(r));
 }
@@ -2003,7 +2355,7 @@ function aksiK(a){
 }
 function labelPenerima(st){
   const P=st.penerima;
-  if(P==='pegawai') return 'Pegawai';
+  if(P==='pegawai') return st.label?'Pegawai: '+st.label:'Pegawai';
   if(P==='op') return 'Orang pribadi'+(st.dokop==='sket'?' ber-SKET':st.dokop==='sp'?' ber-SKET + surat pernyataan':'');
   if(P==='badan') return 'Badan'+(st.dokbdn==='sket'?' ber-SKET':st.dokbdn==='skb'?' ber-SKB':'');
   if(P==='ln') return 'Luar negeri'+(st.lnjenis==='op'?' (orang pribadi)':st.lnjenis==='badan'?' (badan)':'');
@@ -2351,13 +2703,244 @@ function isiPeta(){
 $('#p-peta').addEventListener('input',e=>{ if(e.target.id==='in-peta') isiPeta(); });
 
 /* ---------- Tab ---------- */
-const TAB=['cara','pemandu','keranjang','peta','hubungi'];
+const TAB=['cara','pemandu','pph21','keranjang','peta','hubungi'];
 function bukaTab(n,catat){ TAB.forEach(t=>{ $('#t-'+t).setAttribute('aria-selected',t===n); $('#p-'+t).hidden=t!==n; }); if(catat!==false){ try{ history.replaceState(null,'','#'+n); }catch(e){} } }
 $('.tab').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) bukaTab(b.id.slice(2)); });
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-tabke]'); if(b){ e.preventDefault(); bukaTab(b.dataset.tabke); $('.tab').scrollIntoView({block:'start',behavior:'smooth'}); return; }
   const z=e.target.closest('[data-zoomcara]'); if(z){ const im=$('img',z); $('#layar-img').src=im.src; $('#layar-img').alt=im.alt; $('#layar').hidden=false; $('.layar .gulir').scrollTo(0,0); return; }
   const a=e.target.closest('.cara-daftar a'); if(a){ e.preventDefault(); const t=document.getElementById(a.getAttribute('href').slice(1)); if(t) t.scrollIntoView({block:'start',behavior:'smooth'}); } });
 window.addEventListener('hashchange',()=>{ const h=location.hash.slice(1); if(TAB.includes(h)) bukaTab(h,false); });
+/* ==========================================================
+   v1.2 KALKULATOR PPh 21 PEGAWAI TETAP (tab tersendiri, sudut pandang payroll)
+   Dasar: PP 58/2023 (TER), PMK 168/2023 (bruto, pengurang, masa terakhir), UU HPP (Pasal 17).
+   BPJS: tarif JKK pasca rekomposisi JKP (PP 6/2025), JKM 0,3%, BPJS Kesehatan 4%/1% (batas Rp12 juta),
+   JHT 2%/3,7%, JP 1%/2% (batas upah dapat diubah).
+   ========================================================== */
+const SIMPAN_K21='pemandu-wp-badan-pph21-v1';
+const JKK_TARIF=[['0.10','Sangat rendah (0,10%)'],['0.40','Rendah (0,40%)'],['0.75','Sedang (0,75%)'],['1.13','Tinggi (1,13%)'],['1.60','Sangat tinggi (1,60%)']];
+const BULAN3=BULAN.map(b=>b.slice(0,3));
+const K21_TETAP=[['gaji','Gaji pokok','Gaji/upah pokok sebulan.'],['tunj','Tunjangan tetap lainnya','Tunjangan jabatan, transport, makan, dan tunjangan tetap lain yang dibayar tiap bulan.'],['honor','Honorarium dan imbalan sejenis','Honor rutin yang dibayar bersama gaji.'],['natura','Natura dan kenikmatan (objek PPh)','Hanya natura yang menjadi objek: melebihi batas PMK 66/2023 atau tidak dikecualikan. Contoh: fasilitas tempat tinggal, kendaraan untuk keluarga.'],['premi','Premi asuransi lain dari perusahaan','Asuransi kesehatan/jiwa swasta yang preminya dibayar perusahaan. Premi BPJS dihitung otomatis di bagian C.']];
+function k21Baru(){ const t=new Date(); return {mode:'bulan',nama:'',ptkp:'TK/0',skema:'gross',tahun:Math.max(2025,t.getFullYear()),mulai:1,akhir:12,lihat:t.getMonth()+1,th:{gaji:0,tpph:0,tunj:0,honor:0,premi:0,natura:0,bonus:0,iuran:0,zakat:0,sebelum:0},gaji:10e6,tunj:0,honor:0,natura:0,premi:0,zakat:0,
+  bpjs:true,dasar:null,jkk:'0.10',jpOn:true,jpBatas:11086300,kesOn:true,kesBatas:12e6,tt:Array.from({length:12},()=>({bonus:0,lain:0}))}; }
+let k21=k21Baru();
+try{ const x=JSON.parse(localStorage.getItem(SIMPAN_K21)||'null'); if(x&&x.tt&&x.tt.length===12){ k21=Object.assign(k21Baru(),x); k21.th=Object.assign(k21Baru().th,x.th||{}); } }catch(e){}
+function simpanK21(){ try{ localStorage.setItem(SIMPAN_K21,JSON.stringify(k21)); }catch(e){} }
+const jpBatasBulan=(m)=> k21.tahun===2026&&m<3?10547400:k21.jpBatas;
+/* Hitung satu bulan: komponen tetap + tidak tetap + premi BPJS dari perusahaan */
+function k21Bulan(m){
+  const p=k21, dasar=ada(p.dasar)&&p.dasar>0?p.dasar:p.gaji+p.tunj, on=p.bpjs;
+  const jkk=on?Math.round(dasar*(+p.jkk)/100):0, jkm=on?Math.round(dasar*.003):0;
+  const kes=on&&p.kesOn?Math.round(Math.min(dasar,p.kesBatas)*.04):0, kesP=on&&p.kesOn?Math.round(Math.min(dasar,p.kesBatas)*.01):0;
+  const jht=on?Math.round(dasar*.02):0, jhtP=on?Math.round(dasar*.037):0;
+  const jp=on&&p.jpOn?Math.round(Math.min(dasar,jpBatasBulan(m))*.01):0, jpP=on&&p.jpOn?Math.round(Math.min(dasar,jpBatasBulan(m))*.02):0;
+  const t=p.tt[m-1], tdk=(t.bonus||0)+(t.lain||0);
+  const tetap=p.gaji+p.tunj+p.honor+p.natura+p.premi;
+  return {m,dasar,jkk,jkm,kes,kesP,jht,jhtP,jp,jpP,bpjsPremi:jkk+jkm+kes,tdk,bonus:t.bonus||0,lain:t.lain||0,b0:tetap+jkk+jkm+kes+tdk};
+}
+const pphTER=(kat,b)=>flr(b*tarifTER(kat,b)/100);
+function k21Hitung(){
+  const p=k21, kat=KAT_TER[p.ptkp], A=Math.min(p.mulai,p.akhir), Z=Math.max(p.mulai,p.akhir), rows=[];
+  let sumB=0,sumPPh=0,sumIuran=0;
+  for(let m=A;m<=Z;m++){
+    const x=k21Bulan(m);
+    if(m<Z){ // Januari–November (atau sebelum bulan berhenti): TER bulanan
+      let T=0, pph=pphTER(kat,x.b0);
+      if(p.skema==='grossup'){ for(let i=0;i<60;i++){ const q=pphTER(kat,x.b0+T); if(q<=T){ pph=q; break; } T=q; pph=q; } }
+      const bruto=x.b0+T, tarif=tarifTER(kat,bruto);
+      rows.push(Object.assign(x,{T,bruto,tarif,pph,akhir:false}));
+      sumB+=bruto; sumPPh+=pph; sumIuran+=x.jht+x.jp;
+    }else{ // masa terakhir: Pasal 17 setahun
+      const n=Z-A+1, iur=sumIuran+x.jht+x.jp, zk=(p.zakat||0)*n;
+      const hitungTh=T=>{ const bt=sumB+x.b0+T, bj=Math.min(bt*.05,500000*n,6e6), neto=bt-bj-iur-zk, pkp=Math.max(0,Math.floor((neto-PTKP[p.ptkp])/1000)*1000), th=pasal17(pkp); return {bt,bj,neto,pkp,th,pph:th-sumPPh}; };
+      let T=0, h=hitungTh(0);
+      if(p.skema==='grossup'&&h.pph>0){ for(let i=0;i<60;i++){ const q=hitungTh(T); h=q; if(q.pph<=T) break; T=q.pph; } h=hitungTh(T); }
+      rows.push(Object.assign(x,{T,bruto:x.b0+T,tarif:null,pph:h.pph,akhir:true,setahun:Object.assign(h,{iur,zk,n,sebelum:sumPPh})}));
+    }
+  }
+  for(const r of rows){
+    r.thp=k21.gaji+k21.tunj+k21.honor+r.tdk+r.T-Math.max(0,r.pph)-r.jht-r.jp-r.kesP+(r.pph<0?-r.pph:0);
+    r.beban=k21.gaji+k21.tunj+k21.honor+k21.natura+k21.premi+r.tdk+r.T+r.jkk+r.jkm+r.kes+r.jhtP+r.jpP;
+  }
+  return {kat,rows,A,Z};
+}
+const K21_TH=[['gaji','Gaji/pensiun atau THT/JHT'],['tpph','Tunjangan PPh'],['tunj','Tunjangan lainnya, uang lembur, dan sebagainya'],['honor','Honorarium dan imbalan lain sejenisnya'],['premi','Premi asuransi yang dibayar pemberi kerja','Termasuk JKK, JKM, dan BPJS Kesehatan 4% bagian perusahaan'],['natura','Natura dan kenikmatan lainnya','Yang menjadi objek PPh (PMK 66/2023)'],['bonus','Tantiem, bonus, gratifikasi, jasa produksi, dan THR']];
+function k21Tahun(){
+  const p=k21, t=p.th, n=Math.abs(p.akhir-p.mulai)+1;
+  const hit=T=>{ const bt=t.gaji+T+t.tunj+t.honor+t.premi+t.natura+t.bonus, bj=Math.min(bt*.05,500000*n,6e6), kur=bj+t.iuran+t.zakat, neto=bt-kur, pkp=Math.max(0,Math.floor((neto-PTKP[p.ptkp])/1000)*1000), th=pasal17(pkp); return {T,bt,bj,kur,neto,pkp,th,akhir:th-t.sebelum,n}; };
+  if(p.skema!=='grossup') return hit(t.tpph||0);
+  let T=0, r=hit(0); for(let i=0;i<80;i++){ r=hit(T); if(r.th<=T) break; T=r.th; } return hit(T);
+}
+function k21DariBulanan(){ // perkiraan angka setahun dari isian bulanan + bonus per bulan
+  const keep=k21.skema; const H=k21Hitung(), t=k21.th, R=H.rows, n=R.length;
+  t.gaji=k21.gaji*n; t.tunj=k21.tunj*n; t.honor=k21.honor*n; t.natura=k21.natura*n; t.premi=R.reduce((a,x)=>a+k21.premi+x.bpjsPremi,0);
+  t.bonus=R.reduce((a,x)=>a+x.tdk,0); t.iuran=R.reduce((a,x)=>a+x.jht+x.jp,0); t.zakat=(k21.zakat||0)*n;
+  t.sebelum=R.filter(x=>!x.akhir).reduce((a,x)=>a+x.pph,0); t.tpph=keep==='grossup'?0:0;
+}
+/* ---------- tampilan ---------- */
+const elK21=()=>$('#p-pph21');
+const inRp=(key,v,o)=>'<span class="k21-rp'+(o&&o.ro?' ro':'')+'"><span>Rp</span><input inputmode="numeric" autocomplete="off" '+(o&&o.ro?'readonly tabindex="-1" ':'data-k21n="'+key+'" ')+'id="k21-'+key+'" value="'+(ada(v)&&v!==null?Math.round(v).toLocaleString('id-ID'):'')+'" placeholder="0"'+(o&&o.dis?' disabled':'')+(o&&o.label?' aria-label="'+esc(o.label)+'"':'')+'></span>';
+const tanyaK21=(id,teks)=>'<button type="button" class="tanya" data-k21bantu="'+id+'" aria-expanded="false" title="Penjelasan">?</button>';
+const bantuK21=(id,html)=>'<div class="kf-bantu" id="k21b-'+id+'" hidden>'+html+'</div>';
+function k21Form(){
+  const p=k21, bln=p.mode==='bulan';
+  if(bln&&(p.lihat<1||p.lihat>11)) p.lihat=Math.min(11,Math.max(1,p.lihat||1));
+  const opsiBln=(v,nm,maks)=>'<select id="k21-bln-'+nm+'" data-k21s="'+nm+'" aria-label="Bulan '+nm+'">'+BULAN.slice(0,maks||12).map((b,i)=>'<option value="'+(i+1)+'"'+(v===i+1?' selected':'')+'>'+b+'</option>').join('')+'</select>';
+  const baris=(key,label,ket,o)=>'<div class="k21-r"><label for="k21-'+key+'">'+label+(ket?'<small>'+ket+'</small>':'')+'</label>'+inRp(key,o&&o.v!=null?o.v:p[key],o)+'</div>';
+  let h='<header class="k21-kepala"><div><span class="k21-cap">Kalkulator PPh 21 Payroll</span><h2>PPh 21 Pegawai Tetap</h2></div>'+
+    '<div class="k21-kepala-aksi"><button type="button" class="btn sekunder mini" data-k21aksi="contoh">Isi contoh</button><button type="button" class="btn sekunder mini" data-k21aksi="reset">Kosongkan</button></div></header>';
+  h+='<div class="mode-tab" role="group" aria-label="Jenis hitungan">'+[['bulan','Bulanan','Januari–November: TER, bukti potong BPMP'],['tahun','Tahunan','Masa terakhir: Pasal 17 setahun, bukti potong BPA1']].map(m=>'<button type="button" data-k21mode="'+m[0]+'" aria-pressed="'+(p.mode===m[0])+'"><b>'+m[1]+'</b><small>'+m[2]+'</small></button>').join('')+'</div>';
+  h+='<div class="k21-grid"><div class="k21-kiri">';
+  /* 1. Pegawai */
+  h+='<section class="kk"><h3 class="kk-j"><span class="kk-no">1</span>Pegawai</h3><div class="kk-grid">'+
+    '<div class="kf penuh"><div class="kf-atas"><label class="kf-label" for="k21-nama">Nama pegawai</label></div><input class="k21-teks" id="k21-nama" data-k21t="nama" value="'+esc(p.nama)+'" placeholder="Mis. Budi Santoso, NIK atau nomor pegawai" autocomplete="off"><p class="ket">Jadi label di keranjang dan unduhan, supaya tiap bukti potong jelas milik siapa.</p></div>'+
+    '<div class="kf"><div class="kf-atas"><label class="kf-label" for="k21-ptkp">Status PTKP per 1 Januari</label>'+tanyaK21('ptkp')+'</div><select id="k21-ptkp" data-k21s="ptkp">'+Object.keys(PTKP).map(x=>'<option value="'+x+'"'+(p.ptkp===x?' selected':'')+'>'+x+' (TER '+KAT_TER[x]+')</option>').join('')+'</select>'+bantuK21('ptkp','<p>TK = tidak kawin, K = kawin, angka = jumlah tanggungan (maks. 3). PTKP '+p.ptkp+' = '+rp(PTKP[p.ptkp])+' setahun. Kategori TER: A (TK/0, TK/1, K/0), B (TK/2, TK/3, K/1, K/2), C (K/3).</p>')+'</div>'+
+    '<div class="kf"><div class="kf-atas"><span class="kf-label">Tunjangan pajak</span>'+tanyaK21('skema')+'</div><div class="k21-seg" role="group" aria-label="Tunjangan pajak"><button type="button" data-k21skema="gross" aria-pressed="'+(p.skema==='gross')+'">Gross</button><button type="button" data-k21skema="grossup" aria-pressed="'+(p.skema==='grossup')+'">Gross-up</button></div>'+bantuK21('skema','<p><b>Gross</b>: PPh 21 dipotong dari gaji. <b>Gross-up</b>: perusahaan memberi tunjangan PPh sebesar PPh-nya, jadi gaji bersih utuh. Tunjangan dihitung otomatis.</p>')+'</div>'+
+    (bln?'<div class="kf"><div class="kf-atas"><label class="kf-label" for="k21-bln-lihat">Masa pajak</label></div><div class="kf-dua">'+opsiBln(p.lihat,'lihat',11)+'<select id="k21-tahun" data-k21s="tahun" aria-label="Tahun">'+TAHUN_MASA().map(y=>'<option'+(p.tahun===y?' selected':'')+'>'+y+'</option>').join('')+'</select></div><p class="ket">Desember atau bulan berhenti kerja? Pakai tab <b>Tahunan</b>.</p></div>'
+      :'<div class="kf"><div class="kf-atas"><label class="kf-label" for="k21-tahun">Tahun pajak</label></div><select id="k21-tahun" data-k21s="tahun">'+TAHUN_MASA().map(y=>'<option'+(p.tahun===y?' selected':'')+'>'+y+'</option>').join('')+'</select></div>'+
+       '<div class="kf penuh"><div class="kf-atas"><span class="kf-label">Masa penghasilan</span>'+tanyaK21('masa')+'</div><div class="kf-dua k21-sd">'+opsiBln(p.mulai,'mulai')+'<span>s.d.</span>'+opsiBln(p.akhir,'akhir')+'</div>'+bantuK21('masa','<p>Pegawai baru: ubah bulan awal. Pegawai berhenti: ubah bulan akhir. Bulan akhir = masa terakhir, dihitung setahun dengan Pasal 17 dan dibuatkan BPA1.</p>')+'</div>')+
+    '</div></section>';
+  if(!bln){
+    const t=p.th, gu=p.skema==='grossup';
+    h+='<section class="kk"><h3 class="kk-j"><span class="kk-no">2</span>Penghasilan setahun</h3><p class="kk-sub">Isi jumlah setahun ('+BULAN[Math.min(p.mulai,p.akhir)-1]+'–'+BULAN[Math.max(p.mulai,p.akhir)-1]+'), seperti di BPA1. Gaji yang naik-turun tiap bulan cukup dijumlahkan. <button type="button" class="tautan" data-k21aksi="daribulan">Perkirakan dari isian Bulanan</button></p><div class="k21-baris k21-bno">'+
+      K21_TH.map((r,i)=>'<div class="k21-r"><span class="k21-no">'+(i+1)+'</span><label for="k21-th-'+r[0]+'">'+r[1]+(r[0]==='tpph'?'<small>'+(gu?'Dihitung otomatis (gross-up)':'Isi bila ada tunjangan PPh tetap')+'</small>':r[2]?'<small>'+r[2]+'</small>':'')+'</label>'+inRp('th-'+r[0],t[r[0]],gu&&r[0]==='tpph'?{ro:1}:{})+'</div>').join('')+
+      '<div class="k21-r total"><span class="k21-no">8</span><label for="k21-th-bruto">Penghasilan bruto</label>'+inRp('th-bruto',0,{ro:1})+'</div></div></section>';
+    h+='<section class="kk"><h3 class="kk-j"><span class="kk-no">3</span>Pengurangan</h3><div class="k21-baris k21-bno">'+
+      '<div class="k21-r"><span class="k21-no">9</span><label for="k21-th-bj">Biaya jabatan<small>5% bruto, maks. Rp500 ribu × jumlah bulan (Rp6 juta setahun)</small></label>'+inRp('th-bj',0,{ro:1})+'</div>'+
+      '<div class="k21-r"><span class="k21-no">10</span><label for="k21-th-iuran">Iuran pensiun atau iuran THT/JHT<small>Bagian pegawai: JHT 2% + JP 1% setahun</small></label>'+inRp('th-iuran',t.iuran)+'</div>'+
+      '<div class="k21-r"><span class="k21-no">11</span><label for="k21-th-zakat">Zakat/sumbangan keagamaan wajib lewat pemberi kerja</label>'+inRp('th-zakat',t.zakat)+'</div>'+
+      '<div class="k21-r total"><span class="k21-no">12</span><label for="k21-th-kur">Jumlah pengurang</label>'+inRp('th-kur',0,{ro:1})+'</div></div></section>';
+    h+='<section class="kk"><h3 class="kk-j"><span class="kk-no">4</span>PPh 21 yang sudah dipotong</h3><div class="k21-baris k21-bno">'+
+      '<div class="k21-r"><span class="k21-no">17</span><label for="k21-th-sebelum">PPh 21 dipotong di masa sebelumnya<small>Jumlah PPh di BPMP '+BULAN[Math.min(p.mulai,p.akhir)-1]+' sampai sebelum masa terakhir</small></label>'+inRp('th-sebelum',t.sebelum)+'</div></div></section>';
+    h+='</div><aside class="kal-hasil k21-hasil" id="k21-hasil" aria-live="polite" style="--w:var(--c21)"></aside></div>';
+    h+='<p class="kecil" style="margin-top:14px">Alat bantu, bukan aplikasi resmi DJP. Pegawai pindahan dengan BPA1 dari pemberi kerja lain dan pegawai asing yang tidak setahun di Indonesia tidak dihitung otomatis.</p>';
+    return h;
+  }
+  /* 2. Penghasilan */
+  const m=p.lihat, t=p.tt[m-1];
+  h+='<section class="kk"><h3 class="kk-j"><span class="kk-no">2</span>'+(bln?'Penghasilan '+BULAN[m-1]:'Penghasilan tetap sebulan')+'</h3><div class="k21-baris">'+
+    baris('gaji','Gaji pokok')+baris('tunj','Tunjangan tetap','Jabatan, transport, makan, dan sejenisnya')+
+    (bln?baris('bonus-'+m,'Bonus, THR, lembur bulan ini','Kosongkan bila tidak ada',{v:t.bonus+t.lain}):'')+
+    '<details class="k21-lain"'+(p.honor||p.natura||p.premi||p.zakat?' open':'')+'><summary>Komponen lain: honorarium, natura, asuransi swasta, zakat</summary>'+
+      baris('honor','Honorarium rutin')+baris('natura','Natura yang menjadi objek','Melebihi batas atau tidak dikecualikan PMK 66/2023')+baris('premi','Premi asuransi swasta dari perusahaan')+baris('zakat','Zakat lewat perusahaan (per bulan)','Mengurangi penghasilan di masa terakhir')+'</details>'+
+    '<div class="k21-r total"><label for="k21-bruto">Bruto '+(bln?BULAN[m-1]:'teratur sebulan')+'<small id="k21-bruto-k">Termasuk premi BPJS dari perusahaan</small></label>'+inRp('bruto',0,{ro:1})+'</div>'+
+    '</div></section>';
+  /* 3. BPJS */
+  h+='<section class="kk"><h3 class="kk-j"><span class="kk-no">3</span>BPJS</h3>'+
+    '<div class="k21-bpjs-baris"><label class="k21-cek"><input type="checkbox" data-k21c="bpjs"'+(p.bpjs?' checked':'')+'> Hitung BPJS otomatis</label>'+
+    '<select id="k21-jkk" data-k21s="jkk" aria-label="Tingkat risiko JKK"'+(p.bpjs?'':' disabled')+'>'+JKK_TARIF.map(x=>'<option value="'+x[0]+'"'+(p.jkk===x[0]?' selected':'')+'>Risiko JKK: '+x[1]+'</option>').join('')+'</select></div>'+
+    '<p class="ket" id="k21-bpjs-ring"></p>'+
+    '<details class="k21-lain" id="k21-bpjs-isi"'+(p.bpjs?'':' hidden')+'><summary>Atur dasar upah dan rincian iuran</summary>'+
+      '<div class="kk-grid" style="margin-top:10px"><div class="kf"><div class="kf-atas"><label class="kf-label" for="k21-dasar">Dasar upah BPJS</label></div>'+inRp('dasar',p.dasar)+'<p class="ket">Kosong = gaji pokok + tunjangan tetap.</p></div>'+
+      '<div class="kf"><label class="k21-cek"><input type="checkbox" data-k21c="jpOn"'+(p.jpOn?' checked':'')+'> Ikut Jaminan Pensiun</label>'+inRp('jpBatas',p.jpBatas,{label:'Batas upah JP'})+'<p class="ket">Batas upah JP. 2026: Rp11.086.300 mulai Maret (Jan–Feb Rp10.547.400).</p></div>'+
+      '<div class="kf"><label class="k21-cek"><input type="checkbox" data-k21c="kesOn"'+(p.kesOn?' checked':'')+'> Ikut BPJS Kesehatan</label>'+inRp('kesBatas',p.kesBatas,{label:'Batas upah BPJS Kesehatan'})+'<p class="ket">Batas upah BPJS Kesehatan.</p></div></div>'+
+      '<div id="k21-bpjs-tbl"></div></details></section>';
+  /* 4. Tahunan: bonus per bulan */
+  if(!bln){
+    const n=p.tt.filter(x=>x.bonus||x.lain).length, tot=p.tt.reduce((a,x)=>a+(x.bonus||0)+(x.lain||0),0);
+    h+='<section class="kk"><h3 class="kk-j"><span class="kk-no">4</span>Bonus, THR, dan lembur</h3>'+
+      '<div class="k21-cepat"><button type="button" data-k21aksi="thr">+ THR 1× gaji</button><button type="button" data-k21aksi="bonusdes">+ Bonus 1× gaji di Desember</button>'+(n?'<button type="button" data-k21aksi="hapustt">Hapus semua</button>':'')+'</div>'+
+      '<details class="k21-lain"'+(n?'':'')+'><summary>'+(n?'Total '+rp(tot)+' di '+n+' bulan. Ketuk untuk mengubah per bulan':'Belum ada. Ketuk untuk mengisi per bulan')+'</summary>'+
+      '<div class="k21-tt"><div class="k21-tt-h"><span>Bulan</span><span>Bonus, THR</span><span>Lembur, insentif</span></div>'+
+      p.tt.map((x,i)=>{ const mm=i+1, off=mm<Math.min(p.mulai,p.akhir)||mm>Math.max(p.mulai,p.akhir); return '<div class="k21-tt-r'+(off?' off':'')+'"><span>'+BULAN[i]+'</span>'+inRp('bonus-'+mm,x.bonus,{dis:off,label:'Bonus/THR '+BULAN[i]})+inRp('lain-'+mm,x.lain,{dis:off,label:'Lembur '+BULAN[i]})+'</div>'; }).join('')+
+      '</div></details></section>';
+  }
+  h+='</div><aside class="kal-hasil k21-hasil" id="k21-hasil" aria-live="polite" style="--w:var(--c21)"></aside></div>';
+  if(!bln) h+='<details class="kk k21-lebar k21-lipat"><summary><b>PPh per bulan</b><span>Simulasi Januari sampai masa terakhir</span></summary><div id="k21-sim"></div></details>'+
+    '<details class="kk k21-lebar k21-lipat"><summary><b>Rincian hitungan BPA1</b><span>Bruto setahun sampai PPh masa terakhir</span></summary><div id="k21-akhir"></div></details>';
+  h+='<p class="kecil" style="margin-top:14px">Alat bantu, bukan aplikasi resmi DJP. Belum dihitung otomatis: PPh 21 DTP (PMK 105/2025), natura yang dikecualikan, dan pegawai pindahan dengan BPA1 dari pemberi kerja lain.</p>';
+  return h;
+}
+function k21Isi(id,v){ const el=$('#k21-'+id); if(el&&document.activeElement!==el) el.value=ada(v)?Math.round(v).toLocaleString('id-ID'):''; }
+function segarK21(){
+  const p=k21, bln=p.mode==='bulan';
+  let H, r, a;
+  if(bln){ const keep=[p.mulai,p.akhir]; p.mulai=1; p.akhir=12; H=k21Hitung(); p.mulai=keep[0]; p.akhir=keep[1]; r=H.rows.find(x=>x.m===p.lihat); a=null; }
+  else { H=k21Hitung(); if(!H.rows.length) return; if(p.lihat<H.A||p.lihat>H.Z) p.lihat=H.Z; r=H.rows[H.rows.length-1]; a=r; }
+  const ref=bln?r:H.rows[0];
+  k21Isi('bruto',bln?r.bruto:p.gaji+p.tunj+p.honor+p.natura+p.premi+ref.bpjsPremi);
+  const bk=$('#k21-bruto-k'); if(bk) bk.textContent='Termasuk premi BPJS dari perusahaan '+rp(ref.bpjsPremi)+(bln&&r.T?' dan tunjangan PPh '+rp(r.T):'');
+  const rg=$('#k21-bpjs-ring'); if(rg) rg.innerHTML=p.bpjs?'Perusahaan '+rp(ref.jkk+ref.jkm+ref.kes)+' menambah bruto; pegawai JHT + JP '+rp(ref.jht+ref.jp)+' jadi pengurang di masa terakhir; BPJS Kesehatan pegawai '+rp(ref.kesP)+' dipotong dari gaji.':'BPJS tidak dihitung.';
+  const bt=$('#k21-bpjs-tbl'); if(bt){ const x=ref; bt.innerHTML='<table class="k21-mini"><tr><th>Iuran sebulan</th><th>Perusahaan</th><th>Pegawai</th><th>PPh 21</th></tr>'+
+    '<tr><td>JKK</td><td>'+rp(x.jkk)+'</td><td>—</td><td>Tambah bruto</td></tr><tr><td>JKM 0,3%</td><td>'+rp(x.jkm)+'</td><td>—</td><td>Tambah bruto</td></tr>'+
+    '<tr><td>BPJS Kesehatan</td><td>'+rp(x.kes)+'</td><td>'+rp(x.kesP)+'</td><td>4% tambah bruto; 1% bukan pengurang</td></tr>'+
+    '<tr><td>JHT</td><td>'+rp(x.jhtP)+'</td><td>'+rp(x.jht)+'</td><td>Bagian pegawai pengurang</td></tr><tr><td>JP</td><td>'+rp(x.jpP)+'</td><td>'+rp(x.jp)+'</td><td>Bagian pegawai pengurang</td></tr></table>'; }
+  const kat=H.kat; let e;
+  if(bln){
+    e='<h3>Hasil <small>'+BULAN[r.m-1]+' '+p.tahun+', '+p.ptkp+'</small></h3><span class="cap">TER '+kat+' '+pct(r.tarif)+'</span><p class="kh-nama">PPh 21 '+BULAN[r.m-1]+'</p><p class="kh-angka">'+rp(r.pph)+'</p><p class="rumus">Bruto '+rp(r.bruto)+' × '+pct(r.tarif)+'</p>'+
+      '<dl>'+(r.T?'<dt>Tunjangan PPh</dt><dd>'+rp(r.T)+'</dd>':'')+'<dt>Kode objek pajak</dt><dd>'+k('21-100-01')+'</dd><dt>Bukti potong</dt><dd>BPMP</dd>'+
+      '<dt class="bayar">Gaji bersih</dt><dd class="bayar">'+rp(r.thp)+'</dd><dt>Beban perusahaan</dt><dd>'+rp(r.beban)+'</dd></dl>'+
+      '<p class="kh-lagi">Tarif TER hanya pemotongan sementara. Selisih setahun diluruskan di masa terakhir: lihat tab <b>Tahunan</b>.</p>'+
+      '<div class="kh-aksi"><button class="btn" type="button" data-k21aksi="pandu">Panduan BPMP '+BULAN[r.m-1]+' →</button><button class="btn sekunder" type="button" data-k21aksi="keranjang">+ Masukkan ke keranjang</button></div>';
+  }else{
+    const r=k21Tahun(), t=p.th, A=Math.min(p.mulai,p.akhir), Z=Math.max(p.mulai,p.akhir);
+    if(p.skema==='grossup') k21Isi('th-tpph',r.T); k21Isi('th-bruto',r.bt); k21Isi('th-bj',r.bj); k21Isi('th-kur',r.kur);
+    const baris=[[13,'Penghasilan neto',r.neto],[14,'PTKP '+p.ptkp,PTKP[p.ptkp]],[15,'PKP (dibulatkan ke ribuan ke bawah)',r.pkp],[16,'PPh 21 setahun (Pasal 17)',r.th],[17,'PPh 21 dipotong masa sebelumnya',t.sebelum]];
+    e='<h3>Penghitungan PPh 21 <small>'+(p.nama?esc(p.nama)+', ':'')+p.ptkp+'</small></h3><span class="cap">Pasal 17 setahun</span><p class="kh-nama">PPh 21 '+BULAN[Z-1]+' '+p.tahun+' (masa terakhir)</p><p class="kh-angka">'+(r.akhir<0?'−'+rp(-r.akhir):rp(r.akhir))+'</p><p class="rumus">'+(r.akhir<0?'Lebih potong, dikembalikan ke pegawai paling lambat akhir bulan berikutnya':'PPh setahun dikurangi PPh yang sudah dipotong')+'</p>'+
+      '<table class="k21-a1 k21-d"><tbody>'+baris.map(x=>'<tr><td><span class="k21-no">'+x[0]+'</span>'+x[1]+'</td><td>'+rp(x[2])+'</td></tr>').join('')+'<tr class="total"><td><span class="k21-no">18</span>'+(r.akhir<0?'Lebih potong':'PPh 21 masa terakhir')+'</td><td>'+(r.akhir<0?'−'+rp(-r.akhir):rp(r.akhir))+'</td></tr></tbody></table>'+
+      '<dl><dt>Kode objek pajak</dt><dd>'+k('21-100-01')+'</dd><dt>Bukti potong</dt><dd>BPA1, masa '+BULAN[Z-1]+'</dd></dl>'+
+      '<div class="kh-aksi"><button class="btn" type="button" data-k21aksi="pandu">Panduan BPA1 di Coretax →</button><button class="btn sekunder" type="button" data-k21aksi="keranjang">+ Masukkan BPA1'+(p.nama?' '+esc(p.nama):'')+' ke keranjang</button><button class="btn sekunder" type="button" data-k21aksi="salin">Salin ringkasan</button></div>';
+  }
+  $('#k21-hasil').innerHTML=e;
+  simpanK21();
+}
+function renderK21(){ const el=elK21(); if(!el) return; el.innerHTML=k21Form(); segarK21(); }
+function k21KePemandu(masuk){
+  let H; if(k21.mode==='bulan'){ const keep=[k21.mulai,k21.akhir]; k21.mulai=1; k21.akhir=12; H=k21Hitung(); k21.mulai=keep[0]; k21.akhir=keep[1]; } else H=k21Hitung();
+  let st, masa;
+  if(k21.mode==='bulan'){ const r=H.rows.find(x=>x.m===k21.lihat); masa=k21.tahun+'-'+String(r.m).padStart(2,'0'); st={biaya:'gaji',penerima:'pegawai',ptkp:k21.ptkp,masapeg:'bulan',nilai:r.bruto,masa}; }
+  else { const r=k21Tahun(), Z=Math.max(k21.mulai,k21.akhir); masa=k21.tahun+'-'+String(Z).padStart(2,'0'); st={biaya:'gaji',penerima:'pegawai',ptkp:k21.ptkp,masapeg:'akhir',brutoth:r.bt,iuran:k21.th.iuran,zakat:k21.th.zakat,pphsebelum:k21.th.sebelum,bulan:r.n,masa}; }
+  if(k21.nama.trim()) st.label=k21.nama.trim();
+  s=st; posPilih=itemB('gaji').pos[0]; editIdx=null; cariGlobal=false;
+  if(masuk){ masukKeranjang(); pesanK=(st.masapeg==='akhir'?'BPA1':'BPMP')+' '+(st.label||'pegawai tetap')+', '+masaTeks(masa); mulaiBaru(); renderPemandu(); bukaTab('keranjang'); }
+  else { tahap=3; renderPemandu(); bukaTab('pemandu'); }
+  $('.tab').scrollIntoView({block:'start'});
+}
+function k21Contoh(){ k21=Object.assign(k21Baru(),{mode:k21.mode,nama:'Contoh: staf keuangan',ptkp:'K/1',gaji:9e6,tunj:1.5e6,honor:0,natura:0,premi:0,jkk:'0.10',zakat:0}); k21.tt[2].bonus=10.5e6; k21.tt[11].bonus=5e6; k21.lihat=3; k21DariBulanan(); }
+function k21Ringkas(){
+  const r=k21Tahun(), t=k21.th, Z=Math.max(k21.mulai,k21.akhir);
+  return ['PPh 21 masa terakhir '+BULAN[Z-1]+' '+k21.tahun+(k21.nama?', '+k21.nama:'')+', PTKP '+k21.ptkp+', '+(k21.skema==='grossup'?'gross-up':'gross'),
+    'Bruto setahun '+rp(r.bt)+'; biaya jabatan '+rp(r.bj)+'; iuran pensiun '+rp(t.iuran)+'; zakat '+rp(t.zakat),
+    'Neto '+rp(r.neto)+'; PKP '+rp(r.pkp)+'; PPh setahun '+rp(r.th)+'; sudah dipotong '+rp(t.sebelum),
+    (r.akhir<0?'Lebih potong '+rp(-r.akhir):'PPh 21 masa terakhir '+rp(r.akhir))+'; BPA1 kode 21-100-01','Disusun dengan Kalkulator PPh 21, taxyapper.my.id'].join('\n');
+}
+
+(function(){
+  const el=elK21(); if(!el) return;
+  renderK21();
+  el.addEventListener('input',e=>{ const t=e.target;
+    if(t.dataset.k21n){ const raw=t.value.replace(/\D/g,''), v=raw===''?0:parseInt(raw,10); t.value=raw===''?'':v.toLocaleString('id-ID'); const key=t.dataset.k21n;
+      if(key.startsWith('th-')){ k21.th[key.slice(3)]=v; segarK21(); return; }
+      const m=key.match(/^(bonus|lain)-(\d+)$/); if(m){ k21.tt[+m[2]-1][m[1]]=v; if(k21.mode==='bulan') k21.tt[+m[2]-1].lain=0; } else if(key==='dasar') k21.dasar=raw===''?null:v; else k21[key]=v; segarK21(); return; }
+    if(t.dataset.k21t){ k21[t.dataset.k21t]=t.value; segarK21(); }
+  });
+  el.addEventListener('change',e=>{ const t=e.target;
+    if(t.dataset.k21s){ const n=t.dataset.k21s; k21[n]=['mulai','akhir','tahun','lihat'].includes(n)?+t.value:t.value;
+      if(n==='mulai'||n==='akhir'||n==='tahun'||(n==='lihat'&&k21.mode==='bulan')||n==='ptkp'){ const y=window.scrollY; renderK21(); window.scrollTo(0,y); } else segarK21(); return; }
+    if(t.dataset.k21c){ k21[t.dataset.k21c]=t.checked; if(t.dataset.k21c==='bpjs'){ $('#k21-bpjs-isi').hidden=!t.checked; $('#k21-jkk').disabled=!t.checked; } segarK21(); }
+  });
+  el.addEventListener('click',e=>{ const tr=e.target.closest('tr[data-k21m]'); if(tr){ k21.lihat=+tr.dataset.k21m; segarK21(); $('#k21-hasil').scrollIntoView({block:'nearest',behavior:'smooth'}); return; }
+    const b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.k21bantu){ const w=$('#k21b-'+b.dataset.k21bantu), o=b.getAttribute('aria-expanded')!=='true'; b.setAttribute('aria-expanded',o); if(w) w.hidden=!o; return; }
+    if(b.dataset.k21mode){ k21.mode=b.dataset.k21mode; const y=window.scrollY; renderK21(); window.scrollTo(0,y); return; }
+    if(b.dataset.k21skema&&k21.mode==='tahun'){ k21.skema=b.dataset.k21skema; const y=window.scrollY; renderK21(); window.scrollTo(0,y); return; }
+    if(b.dataset.k21skema){ k21.skema=b.dataset.k21skema; $$('[data-k21skema]',el).forEach(x=>x.setAttribute('aria-pressed',x===b)); segarK21(); return; }
+    const a=b.dataset.k21aksi; if(!a) return;
+    const y=window.scrollY;
+    if(a==='contoh'){ k21Contoh(); renderK21(); window.scrollTo(0,y); return; }
+    if(a==='reset'){ k21=k21Baru(); k21.gaji=0; renderK21(); window.scrollTo(0,y); return; }
+    if(a==='thr'){ const mm=Math.min(Math.max(new Date().getMonth()+1,Math.min(k21.mulai,k21.akhir)),Math.max(k21.mulai,k21.akhir)); k21.tt[mm-1].bonus+=k21.gaji+k21.tunj; renderK21(); window.scrollTo(0,y); return; }
+    if(a==='bonusdes'){ k21.tt[11].bonus=k21.gaji+k21.tunj; renderK21(); window.scrollTo(0,y); return; }
+    if(a==='hapustt'){ k21.tt.forEach(t=>{t.bonus=0;t.lain=0;}); renderK21(); window.scrollTo(0,y); return; }
+    if(a==='daribulan'){ k21DariBulanan(); renderK21(); window.scrollTo(0,y); return; }
+    if(a==='pandu'){ k21KePemandu(false); return; }
+    if(a==='keranjang'){ k21KePemandu(true); return; }
+    if(a==='salin'){ const tx=k21Ringkas(); const ok=()=>{ b.textContent='Tersalin ✓'; setTimeout(()=>b.textContent='Salin ringkasan setahun',1800); };
+      try{ navigator.clipboard.writeText(tx).then(ok,()=>{}); }catch(err){} return; }
+  });
+})();
+/* Label mencolok di pemandu untuk gaji pegawai tetap */
+const K21_IKLAN='<div class="k21-iklan"><div><span class="k21-cap">Kalkulator PPh 21 Payroll</span><b>Menghitung gaji pegawai tetap? Pakai kalkulator khususnya.</b><span>Simulasi 12 bulan, THR dan bonus, gross-up, BPJS, dan masa terakhir (BPA1) dalam satu layar.</span></div><button type="button" class="btn" data-tabke="pph21">Buka Kalkulator PPh 21 →</button></div>';
+
 renderPemandu(); renderPeta(); renderKeranjang();
 { const h=location.hash.slice(1); if(TAB.includes(h)) bukaTab(h,false); }
 /* ---------- Video tutorial (v1.12): iframe baru dimuat saat diklik ---------- */
@@ -2372,7 +2955,7 @@ renderPemandu(); renderPeta(); renderKeranjang();
   m.addEventListener('click',e=>{ if(e.target===m) tutup(); });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape') tutup(); });
 })();
-window.__uji={resolve,daftarA,daftarB,daftarC,setS:o=>{s=o;},getS:()=>s,getK:()=>keranjang,CONTOH,hasil:o=>{s=Object.assign({},o);posPilih=null;editIdx=null;tahap=3;renderPemandu();},buatDok,nilaiGbr,gambarT,TOPENG};
+window.__uji={k21set:o=>{k21=Object.assign(k21Baru(),o);},k21get:()=>k21,k21Hitung,k21Tahun,render:()=>{tahap=0;renderPemandu();},resolve,idKal,setMode,getMode:()=>modeKal,daftarA,daftarB,daftarC,setS:o=>{s=o;},getS:()=>s,getK:()=>keranjang,CONTOH,hasil:o=>{s=Object.assign({},o);posPilih=null;editIdx=null;tahap=3;renderPemandu();},buatDok,nilaiGbr,gambarT,TOPENG};
 }
 if(typeof module!=='undefined') module.exports={resolve,daftarA,daftarB,daftarC,terjawab,KATALOG,PANDU,pasal17,tarifTER,itemB};
 </script>
@@ -2380,6 +2963,7 @@ if(typeof module!=='undefined') module.exports={resolve,daftarA,daftarB,daftarC,
 /* ---------- Catatan versi (v1.16) ---------- */
 (function(){
 const LOG_VERSI=[
+ ['1.2','17 Des 2026',['Mode Kalkulator: semua isian dalam satu lembar berbentuk dropdown, hasil PPh langsung tampil.','Mode Tanya jawab tetap tersedia lewat tab di atas pemandu.','Tab baru Kalkulator PPh 21 pegawai tetap: simulasi setahun, gross-up, dan BPJS.']],
  ['1.16','15 Des 2026',['Penyesuaian PER-12/PJ/2026: penandatangan bukti potong dan pembetulan SPT.','Petunjuk singkat bila salah membuat bukti potong.']],
  ['1.15','15 Des 2026',['Keranjang: petunjuk mengulang langkah kini tampil sebelum panduan penerbitan.','Instruksi kode objek pajak menyebut Nama Objek Pajak seperti di Coretax.','Gambar panduan menampilkan isian tiap bukti potong bila lebih dari satu.','Label versi dan catatan versi.']],
  ['1.14','15 Des 2026',['Catatan hak cipta dan lisensi (CC BY-NC-ND 4.0).','Watermark @tax.in.talk by taxyapper di gambar panduan.']],
